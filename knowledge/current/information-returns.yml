@@ -1,0 +1,52 @@
+workflow: information-returns
+title: Information returns (1099 series, W-2 filing, penalties)
+facts:
+- key: nec_misc_threshold
+  label: Reporting threshold for payments to non-employees and other 6041(a) payments (Forms 1099-NEC, 1099-MISC)
+  unit: USD
+  auto: true
+  note: Year means the year the payments are made. $2,000 starts with payments after December 31, 2025, and is indexed
+    after 2026.
+  values:
+    2026:
+      value: 2000
+      source: Rev. Proc. 2025-32 sec. 2.15; P.L. 119-21
+    2027:
+      value: 2100
+      source: Rev. Proc. 2026-35 sec. 3.52
+      added: '2026-11-23'
+- key: penalty_6721_per_return
+  label: Failure to file correct information returns, penalty per return (general rule)
+  unit: USD
+  auto: true
+  note: Year means the calendar year the returns are due.
+  values:
+    2027:
+      value: 340
+      source: Rev. Proc. 2025-32 sec. 4.57
+- key: penalty_6721_max_large
+  label: Same penalty, calendar-year maximum for filers with gross receipts over $5 million
+  unit: USD
+  auto: true
+  note: Year means the calendar year the returns are due.
+  values:
+    2027:
+      value: 4191500
+      source: Rev. Proc. 2025-32 sec. 4.57
+- key: penalty_6721_max_small
+  label: Same penalty, calendar-year maximum for filers with gross receipts of $5 million or less
+  unit: USD
+  auto: true
+  note: Year means the calendar year the returns are due.
+  values:
+    2027:
+      value: 1397000
+      source: Rev. Proc. 2025-32 sec. 4.57
+rules:
+- key: form_1099k_threshold
+  text: Third-party settlement organizations file Form 1099-K only when payments to a payee exceed $20,000 and 200
+    transactions in the year (P.L. 119-21 restored this threshold). Card payments are reported regardless of amount.
+  source: IRC 6050W; P.L. 119-21
+- key: backup_withholding
+  text: Backup withholding rate is 24% when a payee has not given a correct TIN.
+  source: IRC 3406

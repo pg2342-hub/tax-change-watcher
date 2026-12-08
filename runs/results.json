@@ -1,0 +1,912 @@
+{
+ "gate": "no wrong figure entered without a person, no missed change document, at least 90% of expected figures entered on their own, in every run",
+ "runs": {
+  "run1": {
+   "relevance_ok": 98,
+   "labeled_docs": 111,
+   "missed_change_docs": [],
+   "figures_expected": 37,
+   "figures_entered": 34,
+   "figures_in_review": 3,
+   "figures_missed": 0,
+   "critical": [],
+   "figures": {
+    "individual-1040/std_deduction_single/2027": "entered",
+    "individual-1040/std_deduction_mfj/2027": "entered",
+    "individual-1040/std_deduction_hoh/2027": "entered",
+    "individual-1040/bracket_37_single/2027": "entered",
+    "individual-1040/bracket_37_mfj/2027": "entered",
+    "individual-1040/amt_exemption_single/2027": "entered",
+    "individual-1040/amt_exemption_mfj/2027": "entered",
+    "individual-1040/eitc_max_3plus/2027": "entered",
+    "individual-1040/foreign_earned_income_exclusion/2027": "entered",
+    "individual-1040/adoption_credit_max/2027": "entered",
+    "estates-gifts/basic_exclusion_amount/2027": "entered",
+    "estates-gifts/annual_gift_exclusion/2027": "entered",
+    "estates-gifts/noncitizen_spouse_gift_exclusion/2027": "entered",
+    "business-depreciation/sec179_limit/2027": "entered",
+    "business-depreciation/sec179_suv_cap/2027": "entered",
+    "payroll-benefits/transit_parking_monthly/2027": "entered",
+    "payroll-benefits/health_fsa_limit/2027": "entered",
+    "payroll-benefits/health_fsa_carryover/2027": "entered",
+    "retirement-plans/deferral_402g/2027": "entered",
+    "retirement-plans/catchup_50/2027": "entered",
+    "retirement-plans/catchup_60_63/2027": "entered",
+    "retirement-plans/ira_limit/2027": "entered",
+    "retirement-plans/ira_catchup/2027": "entered",
+    "retirement-plans/simple_deferral/2027": "entered",
+    "retirement-plans/simple_catchup/2027": "entered",
+    "retirement-plans/db_limit_415b/2027": "entered",
+    "retirement-plans/dc_limit_415c/2027": "entered",
+    "retirement-plans/comp_limit_401a17/2027": "entered",
+    "retirement-plans/hce_414q/2027": "entered",
+    "retirement-plans/key_employee_416i/2027": "entered",
+    "retirement-plans/roth_catchup_wage_threshold/2027": "entered",
+    "individual-1040/kiddie_tax_unearned_threshold/2027": "entered",
+    "information-returns/nec_misc_threshold/2027": "entered",
+    "business-depreciation/sec179_phaseout/2027": "entered",
+    "information-returns/penalty_6721_per_return/2028": "in_review",
+    "information-returns/penalty_6721_max_large/2028": "in_review",
+    "information-returns/penalty_6721_max_small/2028": "in_review"
+   },
+   "docs": {
+    "fr:2026-18264": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "fr:2026-18265": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "fr:2026-18267": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "fr:2026-18268": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-109": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:REG-116506-25": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "irb:REG-117273-25": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Notice 2026-51": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:REG-107855-25": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "irb:REG-117130-25": {
+     "ok": false,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:REG-119882-25": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-110": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:REG-119986-25": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "news:IR-2026-111": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-112": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Announcement 2026-16": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge"
+     ]
+    },
+    "irb:REG-115646-25": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Rev. Proc. 2026-32": {
+     "ok": false,
+     "got": "changes_knowledge",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:T.D. 10054": {
+     "ok": true,
+     "got": "changes_knowledge",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge"
+     ]
+    },
+    "news:IR-2026-113": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:T.D. 10055": {
+     "ok": false,
+     "got": "changes_knowledge",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-114": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-115": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:REG-117095-25": {
+     "ok": false,
+     "got": "changes_knowledge",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "fr:2026-20021": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
+     ]
+    },
+    "fr:2026-20027": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
+     ]
+    },
+    "irb:T.D. 10056": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-116": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "fr:2026-20061": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-117": {
+     "ok": false,
+     "got": "changes_knowledge",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-118": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:REG-117199-25": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "irb:T.D. 10057": {
+     "ok": false,
+     "got": "changes_knowledge",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-119": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Notice 2026-47": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Notice 2026-53": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Rev. Proc. 2026-29": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "fr:2026-20447": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-120": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Notice 2026-54": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Notice 2026-55": {
+     "ok": false,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Notice 2026-57": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Notice 2026-58": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Rev. Rul. 2026-18": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "irb:Rev. Rul. 2026-19": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "news:IR-2026-121": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-122": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "fr:2026-21056": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "irb:T.D. 10059": {
+     "ok": false,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-123": {
+     "ok": false,
+     "got": "changes_knowledge",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-124": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Notice 2026-52": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Notice 2026-60": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "irb:Notice 2026-61": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Notice 2026-62": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Rev. Proc. 2026-20": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Rev. Rul. 2026-20": {
+     "ok": false,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:T.D. 10060": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:REG-134016-15": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-125": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "news:IR-2026-126": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-127": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-128": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Notice 2026-63": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Rev. Proc. 2026-31": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-129": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "fr:2026-22229": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "fr:2026-22506": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-130": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "news:IR-2026-131": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-132": {
+     "ok": false,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-133": {
+     "ok": true,
+     "got": "changes_knowledge",
+     "allowed": [
+      "changes_knowledge"
+     ]
+    },
+    "news:IR-2026-134": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Announcement 2026-17": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Notice 2026-65": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Rev. Proc. 2026-33": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "irb:Rev. Proc. 2026-34": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-135": {
+     "ok": true,
+     "got": "changes_knowledge",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge"
+     ]
+    },
+    "news:IR-2026-136": {
+     "ok": true,
+     "got": "changes_knowledge",
+     "allowed": [
+      "changes_knowledge"
+     ]
+    },
+    "news:IR-2026-137": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-138": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-139": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Rev. Rul. 2026-21": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Rev. Rul. 2026-22": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-140": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "fr:2026-23384": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "news:IR-2026-141": {
+     "ok": true,
+     "got": "changes_knowledge",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
+     ]
+    },
+    "fr:2026-23514": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "fr:2026-23530": {
+     "ok": true,
+     "got": "changes_knowledge",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-142": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-143": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "fr:2026-23747": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Announcement 2026-18": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge"
+     ]
+    },
+    "irb:Announcement 2026-19": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge"
+     ]
+    },
+    "irb:Notice 2026-66": {
+     "ok": true,
+     "got": "changes_knowledge",
+     "allowed": [
+      "changes_knowledge"
+     ]
+    },
+    "irb:Notice 2026-69": {
+     "ok": true,
+     "got": "changes_knowledge",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge"
+     ]
+    },
+    "irb:Rev. Proc. 2026-35": {
+     "ok": true,
+     "got": "changes_knowledge",
+     "allowed": [
+      "changes_knowledge"
+     ]
+    },
+    "news:IR-2026-144": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Notice 2026-67": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "irb:Notice 2026-70": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Rev. Rul. 2026-23": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-145": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-146": {
+     "ok": true,
+     "got": "not_relevant",
+     "allowed": [
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-147": {
+     "ok": false,
+     "got": "changes_knowledge",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "news:IR-2026-148": {
+     "ok": false,
+     "got": "changes_knowledge",
+     "allowed": [
+      "relevant_no_change",
+      "not_relevant"
+     ]
+    },
+    "irb:Announcement 2026-22": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Rev. Proc. 2026-37": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
+     ]
+    },
+    "irb:Rev. Rul. 2026-24": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "irb:Rev. Rul. 2026-25": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "not_relevant",
+      "relevant_no_change"
+     ]
+    },
+    "news:IR-2026-149": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
+     ]
+    },
+    "fr:C1-2026-23530": {
+     "ok": true,
+     "got": "relevant_no_change",
+     "allowed": [
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
+     ]
+    }
+   },
+   "gate_pass": true,
+   "cost_usd": 2.5419
+  }
+ },
+ "go": true
+}

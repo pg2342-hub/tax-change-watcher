@@ -1,0 +1,44 @@
+workflow: payroll-benefits
+title: Payroll and fringe benefits (W-2, cafeteria plans, Form 720)
+facts:
+- key: health_fsa_limit
+  label: Health FSA salary reduction limit
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 3400
+      source: Rev. Proc. 2025-32; IR-2025-103
+    2027:
+      value: 3500
+      source: Rev. Proc. 2026-35 sec. 3.16
+      added: '2026-11-23'
+- key: health_fsa_carryover
+  label: Health FSA maximum carryover
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 680
+      source: Rev. Proc. 2025-32; IR-2025-103
+    2027:
+      value: 700
+      source: Rev. Proc. 2026-35 sec. 3.16
+      added: '2026-11-23'
+- key: transit_parking_monthly
+  label: Qualified transportation fringe and qualified parking, monthly exclusion
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 340
+      source: Rev. Proc. 2025-32; IR-2025-103
+    2027:
+      value: 350
+      source: Rev. Proc. 2026-35 sec. 3.18
+      added: '2026-11-23'
+rules:
+- key: pcori_fee
+  text: Self-insured health plan sponsors and issuers pay the PCORI fee per covered life on Form 720, due July 31
+    of the year after the plan year ends. Use the per-life amount the IRS publishes for the plan-year window.
+  source: IRC 4375, 4376

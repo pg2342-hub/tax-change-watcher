@@ -1,0 +1,160 @@
+workflow: retirement-plans
+title: Retirement plan limits (plan testing, payroll deferrals, 1040 IRA deductions)
+facts:
+- key: deferral_402g
+  label: Elective deferral limit, 401(k), 403(b), most 457 plans, TSP
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 24500
+      source: Notice 2025-67; IR-2025-111
+    2027:
+      value: 25500
+      source: Notice 2026-66
+      added: '2026-11-23'
+- key: catchup_50
+  label: Catch-up contribution, age 50 and over (401(k), 403(b), 457, TSP)
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 8000
+      source: Notice 2025-67; IR-2025-111
+    2027:
+      value: 8500
+      source: Notice 2026-66
+      added: '2026-11-23'
+- key: catchup_60_63
+  label: Higher catch-up contribution, ages 60 to 63
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 11250
+      source: Notice 2025-67; IR-2025-111
+    2027:
+      value: 11750
+      source: IR-2026-136 (Notice 2026-66)
+      added: '2026-11-12'
+- key: ira_limit
+  label: IRA contribution limit
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 7500
+      source: Notice 2025-67; IR-2025-111
+    2027:
+      value: 7500
+      source: IR-2026-136 (Notice 2026-66)
+      added: '2026-11-12'
+- key: ira_catchup
+  label: IRA catch-up contribution, age 50 and over
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 1100
+      source: Notice 2025-67; IR-2025-111
+    2027:
+      value: 1100
+      source: IR-2026-136 (Notice 2026-66)
+      added: '2026-11-12'
+- key: simple_deferral
+  label: SIMPLE plan deferral limit
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 17000
+      source: Notice 2025-67; IR-2025-111
+    2027:
+      value: 17500
+      source: Notice 2026-66
+      added: '2026-11-23'
+- key: simple_catchup
+  label: SIMPLE catch-up contribution, age 50 and over
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 4000
+      source: Notice 2025-67; IR-2025-111
+    2027:
+      value: 4000
+      source: IR-2026-136 (Notice 2026-66)
+      added: '2026-11-12'
+- key: dc_limit_415c
+  label: Defined contribution annual additions limit (415(c))
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 72000
+      source: Notice 2025-67
+    2027:
+      value: 75000
+      source: Notice 2026-66
+      added: '2026-11-23'
+- key: db_limit_415b
+  label: Defined benefit annual benefit limit (415(b))
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 290000
+      source: Notice 2025-67
+    2027:
+      value: 300000
+      source: Notice 2026-66
+      added: '2026-11-23'
+- key: comp_limit_401a17
+  label: Annual compensation limit (401(a)(17))
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 360000
+      source: Notice 2025-67
+    2027:
+      value: 375000
+      source: Notice 2026-66
+      added: '2026-11-23'
+- key: hce_414q
+  label: Highly compensated employee threshold (414(q))
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 160000
+      source: Notice 2025-67
+    2027:
+      value: 170000
+      source: Notice 2026-66
+      added: '2026-11-23'
+- key: key_employee_416i
+  label: Key employee officer threshold (416(i))
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 235000
+      source: Notice 2025-67
+    2027:
+      value: 245000
+      source: Notice 2026-66
+      added: '2026-11-23'
+- key: roth_catchup_wage_threshold
+  label: Prior-year FICA wages above which catch-ups must be Roth (414(v)(7))
+  unit: USD
+  auto: true
+  values:
+    2026:
+      value: 150000
+      source: Notice 2025-67
+    2027:
+      value: 155000
+      source: Notice 2026-66
+      added: '2026-11-23'
+rules: []
