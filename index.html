@@ -125,6 +125,11 @@ pre.cmd{font-size:12.5px;white-space:pre-wrap;background:#f7f7f5;border:1px soli
  .frow .bar{grid-column:1/-1;grid-row:2}
  .seg button{padding:0 13px;font-size:14px}
  .tline{padding:14px 12px 12px}
+ #detail table.t thead{display:none}
+ #detail table.t tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule-soft);padding:6px 0}
+ #detail table.t td{border:0;padding:4px 6px}
+ #detail table.t td:first-child{grid-column:1/-1;font-weight:500}
+ #detail table.t td.q{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){button.tile,.stack i{transition:none}}
 </style>
@@ -179,6 +184,7 @@ pre.cmd{font-size:12.5px;white-space:pre-wrap;background:#f7f7f5;border:1px soli
 
 <h2 id="queue">What waits for a person</h2>
 <p class="point">Rule changes and brand new facts always wait. A new year's figure waits when any check fails: the quote has to appear in the document word for word, the figure and the year have to be in it, and the figure cannot jump more than 25% from the year before.</p>
+<p class="note">In all three runs the only new figures that did not go in on their own were the three information return penalties for 2028. They sit in a table, and Claude quoted single cells such as "$4,327,500" instead of the whole row, so the check could not tie the figure to its row and sent them to a person. That is the right call for a quote that proves nothing; the fix is to hand the model table rows already joined, not to loosen the check.</p>
 <ul class="plist" id="plist"></ul>
 <details class="more" id="plist-more"></details>
 
