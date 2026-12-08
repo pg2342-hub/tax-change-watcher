@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "Pranav Gudise"
           git config user.email "273664482+pg2342-hub@users.noreply.github.com"
-          for p in data runs knowledge ledger review labels; do [ -e "$p" ] && git add "$p"; done
+          for p in data runs knowledge ledger review labels; do if [ -e "$p" ]; then git add "$p"; fi; done
           if [ -d docs ]; then git add docs; fi
           git commit -m "Record fetch, mapping runs and demo page" || echo "no change"
           git push

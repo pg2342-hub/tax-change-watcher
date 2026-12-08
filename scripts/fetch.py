@@ -23,7 +23,23 @@ from watcher import config as C  # noqa: E402
 
 S = requests.Session()
 S.headers["User-Agent"] = C.UA
-ITEM = re.compile(r"^(Rev\. Proc\.|Rev\. Rul\.|Notice|T\.D\.|Announcement|REG)[\s-]+\d[\d-]*$")
+ITEM = re.compile(r"^(Rev\. ?Proc\.|Rev\. ?Rul\.|Notice|T\.? ?D\.?|Announcement|REG)[\s-]*\d[\d-]*$")
+ITEM_IN = re.compile(r"(Rev\. ?Proc\.|Rev\. ?Rul\.|Notice|T\.? ?D\.?|Announcement|REG)[\s-]*\d{4,6}(-\d+)*")
+BACK_MATTER = {"Definition of Terms", "Definition of Terms and Abbreviations", "Numerical Finding List",
+               "Finding List of Current Actions on Previously Published Items", "Abbreviations"}
+
+
+def dash(s):
+    return s.replace("\u2013", "-").replace("\u2014", "-").replace("\u2011", "-")
+
+
+def canon(s):
+    s = re.sub(r"\s+", " ", dash(s).strip())
+    s = re.sub(r"^Rev\. ?Proc\.", "Rev. Proc.", s)
+    s = re.sub(r"^Rev\. ?Rul\.", "Rev. Rul.", s)
+    s = re.sub(r"^T\.? ?D\.? ?", "T.D. ", s)
+    s = re.sub(r"^REG[\s-]*", "REG-", s)
+    return s
 LOG = []
 
 
@@ -75,31 +91,60 @@ def irb():
         if not p:
             continue
         ls = lines_of(BeautifulSoup(p.text, "html.parser"))
-        date = None
-        for ln in ls[:80]:
-            m = re.match(r"^([A-Z][a-z]+ \d{1,2}, 2026)$", ln)
-            if m:
-                date = datetime.strptime(m.group(1), "%B %d, %Y").strftime("%Y-%m-%d")
-                break
-        if not date or not in_window(date):
-            LOG.append(f"irb {num}: date {date} outside window or missing")
+        raw = ROOT / "data/raw/irb"
+        raw.mkdir(parents=True, exist_ok=True)
+        (raw / f"{num}.txt").write_text(url + "\n" + "\n".join(ls))
+    return parse_irb()
+
+
+def parse_irb():
+    """Split each saved bulletin into its items (data/raw/irb/<number>.txt)."""
+    out = []
+    for path in sorted((ROOT / "data/raw/irb").glob("*.txt")):
+        num = path.stem
+        url, *ls = path.read_text().splitlines()
+        out += irb_items(num, url, ls)
+    best = {}
+    for d in out:
+        if d["number"] not in best or d["chars"] > best[d["number"]]["chars"]:
+            best[d["number"]] = d
+    return list(best.values())
+
+
+def irb_items(num, url, ls):
+    ls = [dash(ln) for ln in ls]
+    date = None
+    for ln in ls[:80]:
+        m = re.match(r"^([A-Z][a-z]+ \d{1,2}, 2026)$", ln)
+        if m:
+            date = datetime.strptime(m.group(1), "%B %d, %Y").strftime("%Y-%m-%d")
+            break
+    if not date or not in_window(date):
+        LOG.append(f"irb {num}: date {date} outside window or missing")
+        return []
+    end = next((i for i, ln in enumerate(ls) if i > 200 and ln in BACK_MATTER), len(ls))
+    toc = set()
+    for ln in ls[:end]:
+        for m in ITEM_IN.finditer(ln):
+            toc.add(canon(m.group(0)))
+    heads = [i for i, ln in enumerate(ls[:end]) if ITEM.match(ln)]
+    segs = {}
+    for k, i in enumerate(heads):
+        j = heads[k + 1] if k + 1 < len(heads) else end
+        name = canon(ls[i])
+        body = "\n".join(ls[i + 1:j])
+        if len(body) > len(segs.get(name, "")):
+            segs[name] = body
+    out = []
+    for name, body in segs.items():
+        if len(body) < 400:
             continue
-        heads = [i for i, ln in enumerate(ls) if ITEM.match(ln)]
-        segs = {}
-        for k, i in enumerate(heads):
-            j = heads[k + 1] if k + 1 < len(heads) else len(ls)
-            name = re.sub(r"\s+", " ", ls[i].replace("REG-", "REG ")).replace("REG ", "REG-")
-            body = "\n".join(ls[i + 1:j])
-            if len(body) > len(segs.get(name, "")):
-                segs[name] = body
-        for name, body in segs.items():
-            if len(body) < 400:
-                continue
-            title = next((ln for ln in body.splitlines()[:6] if len(ln) > 25), name)
-            out.append({"id": f"irb:{name}", "source": "irb", "number": name, "title": title[:200],
-                        "date": date, "url": url, "bulletin": num,
-                        "text": body[:C.MAX_DOC_CHARS], "chars": len(body)})
-        LOG.append(f"irb {num} ({date}): {len(segs)} items")
+        title = next((ln for ln in body.splitlines()[:8] if len(ln) > 25 and "Internal Revenue Service" not in ln), name)
+        out.append({"id": f"irb:{name}", "source": "irb", "number": name, "title": title[:200],
+                    "date": date, "url": url, "bulletin": num,
+                    "text": body[:C.MAX_DOC_CHARS], "chars": len(body)})
+    LOG.append(f"irb {num} ({date}): {len(out)} items")
+    return out
     return out
 
 
