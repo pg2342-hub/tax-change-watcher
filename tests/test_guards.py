@@ -95,4 +95,14 @@ def test_bare_table_cell_is_not_a_quote():
     op = {"op": "change_existing_value", "source_quote": "$360", "value": 360, "tax_year": 2028,
           "workflow": "information-returns", "key": "penalty_6721_per_return"}
     c = D.checks(op, {"text": "General Rule $360 $4,327,500 filed in 2028"}, {})
-    assert not c["quote_found"]
+    assert c["quote_found"] and not c["quote_long_enough"]
+
+
+def test_old_figure_from_an_increase_sentence_does_not_pass():
+    kb = K.load()
+    op = {"op": "add_year_value", "source_quote": "The limit is increased from $160,000 to $170,000 for 2027.",
+          "value": 160000, "tax_year": 2027, "workflow": "retirement-plans", "key": "hce_414q"}
+    c = decide.checks(op, {"text": op["source_quote"]}, kb)
+    assert not c["not_prior_value"]
+    op["value"] = 170000
+    assert decide.checks(op, {"text": op["source_quote"]}, kb)["not_prior_value"]

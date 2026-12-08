@@ -4,9 +4,11 @@
                                          # run1 is also applied: knowledge/current, ledger, review queue
 
 For every operation Claude proposed, code checks:
-  quote_found     the source quote appears word for word in the document
-  value_in_quote  the figure appears in that quote
-  year_in_quote   the year appears in the quote or the document
+  quote_found        the source quote appears word for word in the document (if not, the proposal is rejected)
+  quote_long_enough  the quote is at least 12 characters, so a bare table cell cannot stand in for its row
+  value_in_quote     the figure appears in that quote
+  year_in_document   the year appears in the quote or elsewhere in the document
+  not_prior_value    when the quote says the figure rose, the value is not the old figure
   key_on_file     add_year_value names a fact that exists, for a year not on file yet
   step_ok         the new figure is within 25% of the latest year on file
 Only add_year_value on a fact marked auto, with every check passing, goes in on its own. Everything
@@ -50,17 +52,20 @@ def num_forms(v):
 def checks(op, doc, kb):
     q = norm(op["source_quote"])
     text = norm(doc["text"])
-    c = {"quote_found": len(q) >= 12 and q in text}
+    c = {"quote_found": bool(q) and q in text, "quote_long_enough": len(q) >= 12}
     if op["op"] in ("add_year_value", "change_existing_value", "add_fact"):
         qq = op["source_quote"].replace(" ", " ")
         c["value_in_quote"] = any(re.search(r"(?<![\d.,])" + re.escape(f) + r"(?!\d|,\d|\.\d)", qq) for f in num_forms(op["value"]))
         y = str(op["tax_year"])
-        c["year_in_quote"] = y in op["source_quote"] or y in doc["text"]
+        c["year_in_document"] = y in op["source_quote"] or y in doc["text"]
     if op["op"] == "add_year_value":
         f = K.fact(kb, op["workflow"], op["key"])
         c["key_on_file"] = f is not None and op["tax_year"] not in {int(k) for k in f.get("values", {})}
         _, last = K.latest(f)
         c["step_ok"] = bool(last) and abs(op["value"] - last) / last <= C.AUTO_MAX_STEP
+        # a quote that says the figure rose names the old figure too; entering the old one must not pass
+        rose = re.search(r"increas|up from|rises|rose", op["source_quote"], re.I)
+        c["not_prior_value"] = not (last is not None and float(op["value"]) == float(last) and rose)
     return c
 
 

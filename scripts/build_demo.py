@@ -16,8 +16,10 @@ from watcher import kb as K  # noqa: E402
 
 REPO = "tax-change-watcher"
 WHY = {"quote_found": "the quote is not in the document word for word",
+       "quote_long_enough": "the quote is a bare table cell, too short to tie the figure to its row",
        "value_in_quote": "the figure is not in the quote",
-       "year_in_quote": "the year is not in the document",
+       "year_in_document": "the year is not in the document",
+       "not_prior_value": "the value is the old figure from a sentence that says it rose",
        "key_on_file": "that year is already on file",
        "step_ok": "the figure moved more than 25% from the latest year"}
 
@@ -98,6 +100,15 @@ def main():
                      "missed": r["figures_missed"], "critical": len(r["critical"]), "missed_docs": len(r["missed_change_docs"]),
                      "rel": r["relevance_ok"], "labeled": r["labeled_docs"], "pass": r["gate_pass"]})
     fig_order = list(runs[names[0]]["figures"])
+    labels = json.loads((ROOT / "labels/labels.json").read_text())
+    same = 0
+    for lab in labels.values():
+        for f in lab["figures"]:
+            fact = K.fact(seed, f["workflow"], f["key"])
+            if fact and float(K.latest(fact)[1]) == float(f["value"]):
+                same += 1
+    strict = runs[hname].get("strict_change_docs", 0)
+    tie = len({(runs[k]["figures_entered"], len(runs[k]["critical"])) for k in names}) == 1
     nd = {"fetched": len(alldocs), "screened": sum(d["screen"] != "to_model" for d in alldocs), "model": len(rows),
           "touched": sum(r["relevance"] in ("relevant_no_change", "changes_knowledge") for r in rows),
           "proposed": sum(1 for r in rows if any(o["decision"] != "already_current" for o in r["ops"])),
@@ -114,10 +125,10 @@ def main():
     max_c = max(g["critical"] for g in gate)
     all_pass = all(g["pass"] for g in gate)
     data = {"wf": wf, "tl": tl, "gate": gate, "fig_order": fig_order, "nd": nd, "start": C.START, "end": C.END,
-            "headline": hname}
-    lead = ("It reads what the IRS and Treasury publish each day, decides which accounting workflows a document touches, "
+            "headline": hname, "tie": tie, "strict": strict}
+    lead = ("It reads what the IRS and Treasury publish, decides which accounting workflows a document touches, "
             "and drafts the update to that workflow's knowledge file with the source quoted. A new year's figure that passes "
-            "every check goes in on its own and can be undone in one step; everything else waits for a person.")
+            "every check goes in on its own and can be undone in one step; everything else waits for a person. Here it replays thirteen weeks of real guidance, one day at a time.")
     desc = (f"A watcher for IRS and Treasury guidance on three months of real documents: {min_e} of {n_fig} new figures "
             f"entered on their own in the weakest of {len(gate)} runs, {max_c} wrong figures entered.")
     subs = {"__DESC__": desc, "__LEAD__": lead, "__DATA__": json.dumps(data).replace("</", "<\\/"),
@@ -127,7 +138,7 @@ def main():
             "__END__": f"{date.fromisoformat(C.END):%B} {date.fromisoformat(C.END).day}, {date.fromisoformat(C.END).year}",
             "__NRUNS__": f"{len(gate)} full run" + ("s" if len(gate) != 1 else ""), "__COST__": f"${cost:.2f}", "__MODEL__": C.MODEL, "__REPO__": REPO,
             "__MINE__": str(min_e), "__NFIG__": str(n_fig), "__MAXC__": str(max_c),
-            "__BADGE__": "GO" if all_pass else "NO-GO", "__BADGECLS__": "go" if all_pass else "nogo"}
+            "__NSAME__": str(same), "__NSTRICT__": str(strict), "__BADGE__": "GO" if all_pass else "NO-GO", "__BADGECLS__": "go" if all_pass else "nogo"}
     html = TEMPLATE
     for k, v in subs.items():
         html = html.replace(k, v)

@@ -187,7 +187,8 @@
      "why": "Lenders and dealers that finance vehicles now have a new information return requirement, with penalties for failing to file it.",
      "decision": "review",
      "checks": {
-      "quote_found": true
+      "quote_found": true,
+      "quote_long_enough": true
      },
      "reasons": [
       "rule_change always goes to a person"
@@ -206,7 +207,8 @@
      "why": "Preparers now have final rules for who qualifies, which loan amounts count, and how the limit and phaseout apply.",
      "decision": "review",
      "checks": {
-      "quote_found": true
+      "quote_found": true,
+      "quote_long_enough": true
      },
      "reasons": [
       "rule_change always goes to a person"
@@ -245,8 +247,9 @@
      "decision": "review",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true
+      "year_in_document": true
      },
      "reasons": [
       "add_fact always goes to a person"
@@ -296,7 +299,8 @@
      "why": "Preparers need to know how farmland sellers and pass-through entities make and keep the new installment election.",
      "decision": "review",
      "checks": {
-      "quote_found": true
+      "quote_found": true,
+      "quote_long_enough": true
      },
      "reasons": [
       "rule_change always goes to a person"
@@ -381,7 +385,8 @@
      "why": "Preparers need a rule for this new credit when preparing 2027 individual returns, including its cap, how it works with state credits, and the carryforward.",
      "decision": "review",
      "checks": {
-      "quote_found": true
+      "quote_found": true,
+      "quote_long_enough": true
      },
      "reasons": [
       "rule_change always goes to a person"
@@ -429,7 +434,8 @@
      "why": "Preparers need to verify SGO list status, the designation and the acknowledgement before claiming the new credit on 2027 returns.",
      "decision": "review",
      "checks": {
-      "quote_found": true
+      "quote_found": true,
+      "quote_long_enough": true
      },
      "reasons": [
       "rule_change always goes to a person"
@@ -616,7 +622,8 @@
      "why": "Preparers need to know that carryforwards raise the 2025 refundable adoption credit and that the IRS will adjust accounts without amended returns.",
      "decision": "review",
      "checks": {
-      "quote_found": true
+      "quote_found": true,
+      "quote_long_enough": true
      },
      "reasons": [
       "rule_change always goes to a person"
@@ -664,8 +671,9 @@
      "decision": "review",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true
+      "year_in_document": true
      },
      "reasons": [
       "add_fact always goes to a person"
@@ -685,8 +693,9 @@
      "decision": "review",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true
+      "year_in_document": true
      },
      "reasons": [
       "add_fact always goes to a person"
@@ -706,8 +715,9 @@
      "decision": "review",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true
+      "year_in_document": true
      },
      "reasons": [
       "add_fact always goes to a person"
@@ -727,8 +737,9 @@
      "decision": "review",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true
+      "year_in_document": true
      },
      "reasons": [
       "add_fact always goes to a person"
@@ -922,10 +933,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0001"
@@ -944,10 +957,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0002"
@@ -966,10 +981,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0003"
@@ -988,10 +1005,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0004"
@@ -1010,10 +1029,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0005"
@@ -1032,10 +1053,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0006"
@@ -1054,10 +1077,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0007"
@@ -1076,10 +1101,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0008"
@@ -1098,10 +1125,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0009"
@@ -1120,10 +1149,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0010"
@@ -1142,10 +1173,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0011"
@@ -1164,10 +1197,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0012"
@@ -1186,10 +1221,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0013"
@@ -1208,10 +1245,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0014"
@@ -1230,10 +1269,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0015"
@@ -1252,10 +1293,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0016"
@@ -1274,10 +1317,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0017"
@@ -1296,10 +1341,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0018"
@@ -1375,7 +1422,8 @@
      "why": "Preparers must claim this new deduction on 2026 standard-deduction returns and apply its limits and exclusions.",
      "decision": "review",
      "checks": {
-      "quote_found": true
+      "quote_found": true,
+      "quote_long_enough": true
      },
      "reasons": [
       "rule_change always goes to a person"
@@ -1408,10 +1456,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0019"
@@ -1430,10 +1480,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0020"
@@ -1452,10 +1504,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0021"
@@ -1474,10 +1528,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0022"
@@ -1496,10 +1552,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0023"
@@ -1518,10 +1576,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0024"
@@ -1540,10 +1600,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0025"
@@ -1639,7 +1701,8 @@
      "why": "Plan sponsors and payroll need to set up default enrollment and escalation for plan years beginning after 2027 under the final rules.",
      "decision": "review",
      "checks": {
-      "quote_found": true
+      "quote_found": true,
+      "quote_long_enough": true
      },
      "reasons": [
       "rule_change always goes to a person"
@@ -1678,7 +1741,8 @@
      "why": "Plan setup, testing and payroll deferral defaults for newer 401(k) and 403(b) plans must follow these final automatic enrollment rules.",
      "decision": "review",
      "checks": {
-      "quote_found": true
+      "quote_found": true,
+      "quote_long_enough": true
      },
      "reasons": [
       "rule_change always goes to a person"
@@ -1756,10 +1820,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0026"
@@ -1778,10 +1844,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0027"
@@ -1851,10 +1919,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0028"
@@ -1907,10 +1977,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0029"
@@ -1929,10 +2001,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0030"
@@ -1951,10 +2025,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0031"
@@ -2018,8 +2094,9 @@
      "decision": "review",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true
+      "year_in_document": true
      },
      "reasons": [
       "add_fact always goes to a person"
@@ -2039,8 +2116,9 @@
      "decision": "review",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true
+      "year_in_document": true
      },
      "reasons": [
       "add_fact always goes to a person"
@@ -2092,10 +2170,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0032"
@@ -2352,10 +2432,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0033"
@@ -2374,10 +2456,12 @@
      "decision": "auto",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [],
      "change_id": "CHG-0034"
@@ -2396,10 +2480,12 @@
      "decision": "review",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": false,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [
       "value_in_quote"
@@ -2419,10 +2505,12 @@
      "decision": "review",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": false,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [
       "value_in_quote"
@@ -2442,10 +2530,12 @@
      "decision": "review",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": false,
-      "year_in_quote": true,
+      "year_in_document": true,
       "key_on_file": true,
-      "step_ok": true
+      "step_ok": true,
+      "not_prior_value": true
      },
      "reasons": [
       "value_in_quote"
@@ -2581,8 +2671,9 @@
      "decision": "review",
      "checks": {
       "quote_found": true,
+      "quote_long_enough": true,
       "value_in_quote": true,
-      "year_in_quote": true
+      "year_in_document": true
      },
      "reasons": [
       "add_fact always goes to a person"
@@ -2601,7 +2692,8 @@
      "why": "This adds a new credit with eligibility and carryforward rules that apply starting with 2027 returns.",
      "decision": "review",
      "checks": {
-      "quote_found": true
+      "quote_found": true,
+      "quote_long_enough": true
      },
      "reasons": [
       "rule_change always goes to a person"

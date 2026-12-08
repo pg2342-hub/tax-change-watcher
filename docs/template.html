@@ -8,7 +8,7 @@
 <style>
 .head h1{margin:40px 0 14px}
 .head .lead{max-width:42em}
-.board{margin:32px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.board{margin:32px 0 0;border:1px solid var(--rule);border-radius:16px;background:var(--card);overflow:hidden}
 .bar-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 24px;border-bottom:1px solid var(--rule)}
 .seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
 .seg button{min-height:38px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 15px/1 var(--sans);cursor:pointer;white-space:nowrap}
@@ -66,7 +66,7 @@ table.t td.q{color:var(--ink-2);font-size:13px}
 .side pre{font-size:12px;margin:6px 0 0;white-space:pre-wrap}
 .point{font-size:17px;max-width:42em}
 .note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
-.tline{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px 14px}
+.tline{border:1px solid var(--rule);border-radius:16px;background:var(--card);padding:18px 20px 14px}
 .tline svg{width:100%;height:auto;display:block}
 .tline .ax{font:400 11px/1 var(--mono);fill:var(--ink-2)}
 .tline .ann{font:500 11px/1 var(--mono);fill:var(--ink)}
@@ -80,7 +80,7 @@ table.t td.q{color:var(--ink-2);font-size:13px}
 .o-relevant{background:var(--rule)}.o-none{background:var(--rule-soft)}.o-screened{background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule)}
 .tpick{margin-top:12px;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);font-size:15px;min-height:3.2em}
 .tpick .m{font:400 12.5px/1.4 var(--mono);color:var(--ink-2)}
-.verdict{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.verdict{border:1px solid var(--rule);border-radius:16px;background:var(--card);overflow:hidden}
 .vhead{padding:14px 22px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink-2)}
 .vrow{display:grid;grid-template-columns:minmax(0,6em) minmax(0,1fr) 9em auto;align-items:center;gap:18px;padding:16px 22px}
 .vrow+.vrow{border-top:1px solid var(--rule-soft)}
@@ -104,7 +104,7 @@ table.t td.q{color:var(--ink-2);font-size:13px}
 .frow .bar.l{background:var(--rule)}
 .frow b{font:400 14px/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
 details.more summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin-top:12px}
-pre.cmd{font-size:12.5px;white-space:pre-wrap;background:#f7f7f5;border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+pre.cmd{font-size:12.5px;white-space:pre-wrap;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
 @media (max-width:1000px){
  .layout{grid-template-columns:minmax(0,1fr);gap:0}
  .side{position:static;margin-top:48px}
@@ -170,8 +170,8 @@ pre.cmd{font-size:12.5px;white-space:pre-wrap;background:#f7f7f5;border:1px soli
   <div class="tpick" id="tpick"><span class="m">Select a square to see the document and what was done with it.</span></div>
 </div>
 
-<h2 id="gate">The gate, three times over</h2>
-<p class="point">Each figure the window should add was labeled by hand from the documents. A figure counts when it went in on its own with the right value. The worst outcome is a wrong figure entered with no person looking, so one of those fails the run.</p>
+<h2 id="gate">Three runs against the gate</h2>
+<p class="point">Each figure the window should add was labeled by hand from the documents: __NFIG__ figures for the new year, __NSAME__ of them unchanged from the year before. A figure counts when it went in on its own with the right value. The worst outcome is a wrong figure entered with no person looking, so one of those fails the run.</p>
 <div class="verdict">
   <div class="vhead">Gate: no wrong figure entered on its own, no missed document that changes the knowledge, at least 90% of new figures entered on their own, in every run.</div>
   <div id="vrows"></div>
@@ -179,8 +179,8 @@ pre.cmd{font-size:12.5px;white-space:pre-wrap;background:#f7f7f5;border:1px soli
 </div>
 
 <h2 id="queue">What waits for a person</h2>
-<p class="point">Rule changes and brand new facts always wait. A new year's figure waits when any check fails: the quote has to appear in the document word for word, the figure and the year have to be in it, and the figure cannot jump more than 25% from the year before.</p>
-<p class="note">In all three runs the only new figures that did not go in on their own were the three information return penalties for 2028. They sit in a table, and Claude quoted single cells such as "$4,327,500" instead of the whole row, so the check could not tie the figure to its row and sent them to a person. That is the right call for a quote that proves nothing; the fix is to hand the model table rows already joined, not to loosen the check.</p>
+<p class="point">Rule changes and brand new facts always wait. A new year's figure waits when any check fails: the quote has to appear in the document word for word and be long enough to tie the figure to its sentence or table row, the figure has to be in the quote, the year has to be in the document, and the figure cannot move more than 25% from the year before or repeat the old figure from a sentence that says it rose.</p>
+<p class="note">In all three runs the only new figures that did not go in on their own were the three information return penalties for returns due in 2028 (the 2027 forms). They sit in a table, and Claude quoted either a bare cell such as "$4,327,500" or the row label without its figures, so the checks could not tie a figure to its row and held all three for a person.</p>
 <ul class="plist" id="plist"></ul>
 <details class="more" id="plist-more"></details>
 
@@ -196,6 +196,7 @@ pre.cmd{font-size:12.5px;white-space:pre-wrap;background:#f7f7f5;border:1px soli
   <div><h3>Data</h3><p>The documents are real: __NFETCH__ in total, every Internal Revenue Bulletin item (__NIRB__), every IRS document in the Federal Register (__NFR__) and every IRS news release (__NNEWS__) from __START__ to __END__. The New York tax bulletin pages are watched too and had no new memos in the window. The six workflow knowledge files were written for this demo from the IRS's own 2026 figures; they stand in for a firm's files. The labels were written by hand from the documents.</p></div>
   <div><h3>Model and cost</h3><p>__MODEL__ through the Message Batches API, with the knowledge files cached. __NRUNS__ over __NMODEL__ documents cost __COST__ in total.</p></div>
   <div><h3>Run it yourself</h3><pre>pip install -r requirements.txt
+export ANTHROPIC_API_KEY=...
 python scripts/fetch.py
 python scripts/screen.py
 python scripts/map.py --runs 3
@@ -218,12 +219,12 @@ const npend=D.wf.reduce((a,w)=>a+w.pending.length,0);
 function board(){
   if(mode==='before'){
     $('#board-cap').textContent='Six workflow knowledge files, figures stored by tax year';
-    $('#board-h').textContent=`${nfacts} figures on file, none yet for 2027`;
+    $('#board-h').textContent=`${nfacts} figures on file, none yet for the next year`;
     $('#board-p').textContent='Each workflow keeps the dollar figures its preparers rely on, by year, with the source. A firm still prepares 2026 returns during 2027, so a new year is added next to the old one and never replaces it.';
     $('#stack').innerHTML=`<i class="k-old" style="flex-grow:${nfacts}"></i>`;
     $('#counts').innerHTML=`<div><b>${nfacts}</b><span class="lab"><i class="k-old"></i>ON FILE</span><span>figures for 2026 (penalties for returns due in 2027)</span></div><div><b>0</b><span class="lab"><i class="k-auto"></i>ENTERED</span><span>nothing has run yet</span></div><div><b>0</b><span class="lab"><i class="k-review"></i>WAITING</span><span>no queue yet</span></div>`;
   }else{
-    $('#board-cap').textContent=`Shown: run ${D.headline.replace('run','')}, the weakest of ${D.gate.length}`;
+    $('#board-cap').textContent=D.tie?`Shown: run ${D.headline.replace('run','')}; all ${D.gate.length} runs scored the same`:`Shown: run ${D.headline.replace('run','')}, the weakest of ${D.gate.length}`;
     $('#board-h').textContent=`${nadded} new figures entered on their own, ${npend} changes waiting for a person`;
     $('#board-p').textContent=`Every entered figure carries its quote, its link and a change ID that undoes it. The waiting list holds new rules, new facts the files have no place for, and figures whose checks failed.`;
     $('#stack').innerHTML=`<i class="k-auto" style="flex-grow:${nadded}"></i><i class="k-review" style="flex-grow:${npend}"></i>`;
@@ -307,7 +308,7 @@ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.datase
 // gate
 $('#vrows').innerHTML=D.gate.map(g=>{
   const cells=D.fig_order.map(k=>{const v=g.figs[k];const c=v==='entered'?'pass':'fail';return `<i class="cell ${c}" title="${esc(k.replace(/\//g,' '))}: ${v.replace('_',' ')}"></i>`;}).join('');
-  return `<div class="vrow"><b class="lbl">Run ${g.run.replace('run','')}</b><div class="strip">${cells}</div><div class="vscore"><b>${g.entered}/${D.fig_order.length}</b>entered, ${g.critical} wrong, ${g.missed_docs} missed docs</div><span class="badge ${g.pass?'go':'nogo'}">${g.pass?'GO':'NO-GO'}</span></div>`;
+  return `<div class="vrow"><b class="lbl">Run ${g.run.replace('run','')}</b><div class="strip">${cells}</div><div class="vscore"><b>${g.entered}/${D.fig_order.length}</b>entered, ${g.critical} wrong, ${g.missed_docs} of ${D.strict} change documents missed</div><span class="badge ${g.pass?'go':'nogo'}">${g.pass?'GO':'NO-GO'}</span></div>`;
 }).join('');
 
 // queue

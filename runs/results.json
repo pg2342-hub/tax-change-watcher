@@ -8,7 +8,9 @@
    "figures_expected": 37,
    "figures_entered": 34,
    "figures_in_review": 3,
+   "figures_rejected": 0,
    "figures_missed": 0,
+   "strict_change_docs": 4,
    "critical": [],
    "figures": {
     "individual-1040/std_deduction_single/2027": "entered",
@@ -924,7 +926,9 @@
    "figures_expected": 37,
    "figures_entered": 34,
    "figures_in_review": 3,
+   "figures_rejected": 0,
    "figures_missed": 0,
+   "strict_change_docs": 4,
    "critical": [],
    "figures": {
     "individual-1040/std_deduction_single/2027": "entered",
@@ -1840,7 +1844,9 @@
    "figures_expected": 37,
    "figures_entered": 34,
    "figures_in_review": 3,
+   "figures_rejected": 0,
    "figures_missed": 0,
+   "strict_change_docs": 4,
    "critical": [],
    "figures": {
     "individual-1040/std_deduction_single/2027": "entered",

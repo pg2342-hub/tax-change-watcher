@@ -124,14 +124,14 @@ Changes that wait for a person. Each one quotes its source.
 ## 2026-11-23 Rev. Proc. 2026-35 (information-returns)
 
 - Proposed: add_year_value, penalty_6721_max_large 2028: 4,327,500
-- Why it waits: quote_found
+- Why it waits: quote_long_enough
 - Source: Rev. Proc. 2026-35 sec. 3.62(1) (https://www.irs.gov/irb/2026-48_irb)
 - Quote: "$4,327,500"
 
 ## 2026-11-23 Rev. Proc. 2026-35 (information-returns)
 
 - Proposed: add_year_value, penalty_6721_max_small 2028: 1,442,500
-- Why it waits: quote_found
+- Why it waits: quote_long_enough
 - Source: Rev. Proc. 2026-35 sec. 3.62(2) (https://www.irs.gov/irb/2026-48_irb)
 - Quote: "$1,442,500"
 

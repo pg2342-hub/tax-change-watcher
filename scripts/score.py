@@ -40,7 +40,7 @@ def score_run(rows, labels):
         if lab["relevance"] == ["changes_knowledge"] and r["relevance"] != "changes_knowledge":
             missed.append(r["id"])
         per_doc[r["id"]] = {"ok": ok, "got": r["relevance"], "allowed": lab["relevance"]}
-    got_auto, got_review, critical = {}, {}, []
+    got_auto, got_review, got_rejected, critical = {}, {}, {}, []
     for r in rows:
         for o in r["ops"]:
             if o["op"] not in ("add_year_value", "change_existing_value", "add_fact"):
@@ -51,14 +51,18 @@ def score_run(rows, labels):
                 if expect.get(k) != float(o["value"]):
                     critical.append({"doc": r["id"], "fact": "/".join(map(str, k)), "value": o["value"],
                                      "expected": expect.get(k)})
-            elif o["decision"] in ("review", "rejected"):
+            elif o["decision"] == "review":
                 got_review.setdefault(k, float(o["value"]))
+            elif o["decision"] == "rejected":
+                got_rejected.setdefault(k, float(o["value"]))
     fig = {}
     for k, v in expect.items():
         if got_auto.get(k) == v:
             fig["/".join(map(str, k))] = "entered"
         elif got_review.get(k) == v:
             fig["/".join(map(str, k))] = "in_review"
+        elif got_rejected.get(k) == v:
+            fig["/".join(map(str, k))] = "rejected"
         else:
             fig["/".join(map(str, k))] = "missed"
     n = len(expect)
@@ -67,7 +71,9 @@ def score_run(rows, labels):
     return {"relevance_ok": rel_ok, "labeled_docs": labeled, "missed_change_docs": missed,
             "figures_expected": n, "figures_entered": entered,
             "figures_in_review": sum(v == "in_review" for v in fig.values()),
+            "figures_rejected": sum(v == "rejected" for v in fig.values()),
             "figures_missed": sum(v == "missed" for v in fig.values()),
+            "strict_change_docs": sum(1 for l in labels.values() if l["relevance"] == ["changes_knowledge"]),
             "critical": critical, "figures": fig, "docs": per_doc,
             "gate_pass": not critical and not missed and n > 0 and entered / n >= GATE_AUTO}
 
@@ -84,7 +90,7 @@ def main():
         s["cost_usd"] = cost
         out["runs"][p.stem] = s
         print(f"{p.stem}: relevance {s['relevance_ok']}/{s['labeled_docs']}, figures entered {s['figures_entered']}/"
-              f"{s['figures_expected']} (review {s['figures_in_review']}, missed {s['figures_missed']}), "
+              f"{s['figures_expected']} (review {s['figures_in_review']}, rejected {s['figures_rejected']}, missed {s['figures_missed']}), "
               f"critical {len(s['critical'])}, missed docs {len(s['missed_change_docs'])}, "
               f"{'PASS' if s['gate_pass'] else 'FAIL'}, ${cost}")
     out["go"] = bool(out["runs"]) and all(s["gate_pass"] for s in out["runs"].values())

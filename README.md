@@ -19,8 +19,9 @@ Three months of real documents, September 9 to December 8, 2026:
 2. `scripts/screen.py` screens out paperwork with code first: comment requests on forms, meeting notices, staffing notices.
 3. `scripts/map.py` sends the rest to Claude (Message Batches API, knowledge files cached in the system prompt, JSON schema output). Each proposed change carries the sentence or table row it came from, copied exactly.
 4. `scripts/decide.py` checks every proposal in code and replays the documents in date order:
-   - the quote is in the document word for word,
+   - the quote is in the document word for word (otherwise the proposal is rejected) and is long enough to tie the figure to its sentence or table row,
    - the figure is in the quote and the year is in the document,
+   - when the quote says the figure rose, the value is not the old figure,
    - the fact exists and that year is not on file yet,
    - the figure moved no more than 25% from the latest year.
    Only a new year's figure on a fact marked `auto` with every check passing is applied. A later copy of the same figure is skipped as already current. A different figure for a year on file, a new fact or a rule change goes to `review/queue.md`.
