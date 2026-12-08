@@ -11,7 +11,7 @@ facts:
       source: Rev. Proc. 2025-32 sec. 4.24
     2027:
       value: 2640000
-      source: IR-2026-133 (Rev. Proc. 2026-35)
+      source: IR-2026-133
       added: '2026-11-05'
 - key: sec179_phaseout
   label: Section 179 phase-out threshold (property placed in service)
@@ -35,8 +35,8 @@ facts:
       source: Rev. Proc. 2025-32 sec. 4.24
     2027:
       value: 33100
-      source: Rev. Proc. 2026-35 sec. 3.26
-      added: '2026-11-23'
+      source: IR-2026-133
+      added: '2026-11-05'
 rules:
 - key: bonus_depreciation
   text: 100% bonus depreciation is permanent for qualified property acquired after January 19, 2025 (P.L. 119-21).

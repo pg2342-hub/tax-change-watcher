@@ -11,8 +11,8 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 3500
-      source: Rev. Proc. 2026-35 sec. 3.16
-      added: '2026-11-23'
+      source: IR-2026-133
+      added: '2026-11-05'
 - key: health_fsa_carryover
   label: Health FSA maximum carryover
   unit: USD
@@ -23,8 +23,8 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 700
-      source: Rev. Proc. 2026-35 sec. 3.16
-      added: '2026-11-23'
+      source: IR-2026-133
+      added: '2026-11-05'
 - key: transit_parking_monthly
   label: Qualified transportation fringe and qualified parking, monthly exclusion
   unit: USD
@@ -35,8 +35,8 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 350
-      source: Rev. Proc. 2026-35 sec. 3.18
-      added: '2026-11-23'
+      source: IR-2026-133
+      added: '2026-11-05'
 rules:
 - key: pcori_fee
   text: Self-insured health plan sponsors and issuers pay the PCORI fee per covered life on Form 720, due July 31

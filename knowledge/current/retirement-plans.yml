@@ -11,8 +11,8 @@ facts:
       source: Notice 2025-67; IR-2025-111
     2027:
       value: 25500
-      source: Notice 2026-66
-      added: '2026-11-23'
+      source: IR-2026-136
+      added: '2026-11-12'
 - key: catchup_50
   label: Catch-up contribution, age 50 and over (401(k), 403(b), 457, TSP)
   unit: USD
@@ -23,8 +23,8 @@ facts:
       source: Notice 2025-67; IR-2025-111
     2027:
       value: 8500
-      source: Notice 2026-66
-      added: '2026-11-23'
+      source: IR-2026-136
+      added: '2026-11-12'
 - key: catchup_60_63
   label: Higher catch-up contribution, ages 60 to 63
   unit: USD
@@ -35,7 +35,7 @@ facts:
       source: Notice 2025-67; IR-2025-111
     2027:
       value: 11750
-      source: IR-2026-136 (Notice 2026-66)
+      source: IR-2026-136
       added: '2026-11-12'
 - key: ira_limit
   label: IRA contribution limit
@@ -47,7 +47,7 @@ facts:
       source: Notice 2025-67; IR-2025-111
     2027:
       value: 7500
-      source: IR-2026-136 (Notice 2026-66)
+      source: IR-2026-136
       added: '2026-11-12'
 - key: ira_catchup
   label: IRA catch-up contribution, age 50 and over
@@ -59,7 +59,7 @@ facts:
       source: Notice 2025-67; IR-2025-111
     2027:
       value: 1100
-      source: IR-2026-136 (Notice 2026-66)
+      source: IR-2026-136
       added: '2026-11-12'
 - key: simple_deferral
   label: SIMPLE plan deferral limit
@@ -71,8 +71,8 @@ facts:
       source: Notice 2025-67; IR-2025-111
     2027:
       value: 17500
-      source: Notice 2026-66
-      added: '2026-11-23'
+      source: IR-2026-136
+      added: '2026-11-12'
 - key: simple_catchup
   label: SIMPLE catch-up contribution, age 50 and over
   unit: USD
@@ -83,7 +83,7 @@ facts:
       source: Notice 2025-67; IR-2025-111
     2027:
       value: 4000
-      source: IR-2026-136 (Notice 2026-66)
+      source: IR-2026-136
       added: '2026-11-12'
 - key: dc_limit_415c
   label: Defined contribution annual additions limit (415(c))

@@ -11,7 +11,7 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 16600
-      source: IR-2026-133 (Rev. Proc. 2026-35)
+      source: IR-2026-133
       added: '2026-11-05'
 - key: std_deduction_mfj
   label: Standard deduction, married filing jointly
@@ -23,7 +23,7 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 33200
-      source: IR-2026-133 (Rev. Proc. 2026-35)
+      source: IR-2026-133
       added: '2026-11-05'
 - key: std_deduction_hoh
   label: Standard deduction, head of household
@@ -35,7 +35,7 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 24925
-      source: IR-2026-133 (Rev. Proc. 2026-35)
+      source: IR-2026-133
       added: '2026-11-05'
 - key: bracket_37_single
   label: Taxable income where the 37% rate starts, single
@@ -47,7 +47,7 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 661375
-      source: IR-2026-133 (Rev. Proc. 2026-35)
+      source: IR-2026-133
       added: '2026-11-05'
 - key: bracket_37_mfj
   label: Taxable income where the 37% rate starts, married filing jointly
@@ -59,7 +59,7 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 793650
-      source: IR-2026-133 (Rev. Proc. 2026-35)
+      source: IR-2026-133
       added: '2026-11-05'
 - key: amt_exemption_single
   label: AMT exemption, unmarried individuals
@@ -71,7 +71,7 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 93000
-      source: IR-2026-133 (Rev. Proc. 2026-35)
+      source: IR-2026-133
       added: '2026-11-05'
 - key: amt_exemption_mfj
   label: AMT exemption, married filing jointly
@@ -83,7 +83,7 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 144700
-      source: IR-2026-133 (Rev. Proc. 2026-35)
+      source: IR-2026-133
       added: '2026-11-05'
 - key: eitc_max_3plus
   label: Maximum earned income credit, three or more qualifying children
@@ -95,7 +95,7 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 8496
-      source: IR-2026-133 (Rev. Proc. 2026-35)
+      source: IR-2026-133
       added: '2026-11-05'
 - key: foreign_earned_income_exclusion
   label: Foreign earned income exclusion
@@ -107,7 +107,7 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 137300
-      source: IR-2026-133 (Rev. Proc. 2026-35)
+      source: IR-2026-133
       added: '2026-11-05'
 - key: adoption_credit_max
   label: Adoption credit, maximum
@@ -119,8 +119,8 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 18250
-      source: Rev. Proc. 2026-35 sec. 3.04(1)
-      added: '2026-11-23'
+      source: IR-2026-133
+      added: '2026-11-05'
 - key: kiddie_tax_unearned_threshold
   label: Child's unearned income threshold for the kiddie tax (section 1(g))
   unit: USD

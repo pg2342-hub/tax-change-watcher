@@ -11,8 +11,8 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 20000
-      source: Rev. Proc. 2026-35 sec. 3.46(1)
-      added: '2026-11-23'
+      source: IR-2026-133
+      added: '2026-11-05'
 - key: noncitizen_spouse_gift_exclusion
   label: Annual exclusion for gifts to a spouse who is not a U.S. citizen
   unit: USD
@@ -23,7 +23,7 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 201000
-      source: IR-2026-133 (Rev. Proc. 2026-35)
+      source: IR-2026-133
       added: '2026-11-05'
 - key: basic_exclusion_amount
   label: Estate and gift basic exclusion amount
@@ -35,6 +35,6 @@ facts:
       source: Rev. Proc. 2025-32; IR-2025-103
     2027:
       value: 15480000
-      source: Rev. Proc. 2026-35 sec. 3.44
-      added: '2026-11-23'
+      source: IR-2026-133
+      added: '2026-11-05'
 rules: []
