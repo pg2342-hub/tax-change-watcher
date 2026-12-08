@@ -1,0 +1,47 @@
+name: record
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "fetch, model, page, or all"
+        default: all
+      runs:
+        description: "How many mapping runs to have on disk (reused when prompt and inputs are unchanged)"
+        default: "1"
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: fetch 90 days of guidance
+        if: inputs.steps == 'all' || inputs.steps == 'fetch'
+        run: python scripts/fetch.py
+      - name: screen, map, guard, apply
+        if: inputs.steps == 'all' || inputs.steps == 'model'
+        run: |
+          python scripts/screen.py
+          python scripts/map.py --runs ${{ inputs.runs }}
+          python scripts/decide.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: score
+        if: (inputs.steps == 'all' || inputs.steps == 'model' || inputs.steps == 'page') && hashFiles('labels/labels.json') != ''
+        run: python scripts/score.py
+      - name: demo page
+        if: (inputs.steps == 'all' || inputs.steps == 'page') && hashFiles('scripts/build_demo.py') != ''
+        run: python scripts/build_demo.py
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add data runs knowledge ledger review 2>/dev/null || true
+          if [ -d docs ]; then git add docs; fi
+          git commit -m "Record fetch, mapping runs and demo page" || echo "no change"
+          git push
