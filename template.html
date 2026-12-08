@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax Change Watcher</title>
+<meta name="description" content="__DESC__">
+<style>
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:42em}
+.board{margin:32px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.bar-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 24px;border-bottom:1px solid var(--rule)}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
+.seg button{min-height:38px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 15px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.cap{margin:0;color:var(--ink-2);font-size:15px}
+.vline{padding:22px 24px 6px}
+.vline h2{all:unset;display:block;font:300 34px/1.15 var(--serif)}
+.vline p{margin:8px 0 0;font-size:17px;max-width:46em}
+.tally{padding:16px 24px 22px}
+.stack{display:flex;gap:3px;height:22px}
+.stack i{border-radius:4px;min-width:3px;transition:flex-grow .35s var(--ease)}
+.k-auto{background:var(--green)}
+.k-review{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.k-old{background:var(--rule)}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.counts div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:baseline}
+.counts b{grid-row:span 2;font:300 36px/1 var(--serif)}
+.counts .lab{display:flex;align-items:center;gap:8px;font:500 13px/1.3 var(--mono);letter-spacing:.03em}
+.counts .lab i{width:12px;height:12px;border-radius:3px;flex:none}
+.counts span:last-child{color:var(--ink-2);font-size:14px;line-height:1.35}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:18px 24px 22px;border-top:1px solid var(--rule)}
+button.tile{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
+button.tile:hover{border-color:var(--ink);transform:translateY(-2px)}
+button.tile[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.tile .name{font:300 19px/1.2 var(--serif);min-height:2.4em}
+.tile .mini{display:flex;gap:3px;height:8px}
+.tile .mini i{border-radius:2px;min-width:2px;flex:1}
+.tile .nums{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--ink-2)}
+.tile .nums b{font-weight:500;color:var(--ink)}
+.detail{border-top:1px solid var(--rule);padding:20px 24px 24px;background:var(--paper)}
+.detail h3{margin:0 0 4px;font:300 24px/1.2 var(--serif)}
+.detail .hint{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+.scroll{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font:500 12px/1.3 var(--mono);color:var(--ink-2);padding:8px 10px;border-bottom:1px solid var(--rule)}
+table.t td{padding:10px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+table.t td.n{font-family:var(--mono);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.t td.q{color:var(--ink-2);font-size:13px}
+.chg{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font:500 11.5px/1 var(--mono);background:var(--green-wash);color:var(--green);white-space:nowrap}
+.wait{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font:500 11.5px/1 var(--mono);border:1px solid var(--ink);white-space:nowrap}
+.nyet{color:var(--ink-2);font-size:13px}
+.plist{list-style:none;margin:18px 0 0;padding:0}
+.plist li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule-soft);font-size:15px}
+.plist .w{font-weight:500}
+.plist .q{color:var(--ink-2);font-size:14px;margin-top:4px}
+.plist .r{font:400 12.5px/1.4 var(--mono);color:var(--ink-2);margin-top:4px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start}
+.content h2{scroll-margin-top:24px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0;white-space:pre-wrap}
+.point{font-size:17px;max-width:42em}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.tline{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px 14px}
+.tline svg{width:100%;height:auto;display:block}
+.tline .ax{font:400 11px/1 var(--mono);fill:var(--ink-2)}
+.tline .ann{font:500 11px/1 var(--mono);fill:var(--ink)}
+.tline rect.doc{cursor:pointer}
+.tline rect.doc:hover,.tline rect.doc.lit{stroke:var(--ink);stroke-width:2}
+.tlegend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:var(--ink-2);font-size:13px}
+.tlegend span{display:inline-flex;align-items:center;gap:7px}
+.tlegend i{width:11px;height:11px;border-radius:2px;flex:none}
+.o-auto{background:var(--green)}.o-review{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.o-current{background:var(--green-wash);box-shadow:inset 0 0 0 1.5px var(--green)}
+.o-relevant{background:var(--rule)}.o-none{background:var(--rule-soft)}.o-screened{background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule)}
+.tpick{margin-top:12px;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);font-size:15px;min-height:3.2em}
+.tpick .m{font:400 12.5px/1.4 var(--mono);color:var(--ink-2)}
+.verdict{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{padding:14px 22px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink-2)}
+.vrow{display:grid;grid-template-columns:minmax(0,6em) minmax(0,1fr) 9em auto;align-items:center;gap:18px;padding:16px 22px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vrow b.lbl{font:300 19px/1.2 var(--serif)}
+.strip{display:flex;flex-wrap:wrap;gap:4px}
+.cell{display:block;width:16px;height:16px;border-radius:4px;border:1.5px solid transparent}
+.cell.pass{background:var(--green)}.cell.fail{background:var(--paper);border-color:var(--ink)}.cell.crit{background:var(--ink)}
+.vscore{font:400 13px/1.35 var(--sans);color:var(--ink-2)}
+.vscore b{display:block;font:300 30px/1 var(--serif);color:var(--ink)}
+.badge{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font:500 12.5px/1 var(--mono);letter-spacing:.04em}
+.badge.go{background:var(--green-wash);color:var(--green)}
+.badge.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:12px 22px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+.funnel{display:grid;gap:8px;margin-top:16px;max-width:44em}
+.frow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;align-items:center;gap:12px;font-size:14px}
+.frow .bar{height:14px;border-radius:3px;background:var(--ink)}
+.frow .bar.g{background:var(--green)}.frow .bar.o{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.frow .bar.l{background:var(--rule)}
+.frow b{font:400 14px/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+details.more summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin-top:12px}
+pre.cmd{font-size:12.5px;white-space:pre-wrap;background:#f7f7f5;border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px}
+}
+@media (max-width:700px){
+ .bar-top,.vline,.tally,.tiles,.detail,.legend,.vhead{padding-left:16px;padding-right:16px}
+ .vline h2{font-size:27px}
+ .counts{grid-template-columns:1fr;gap:10px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tile .name{font-size:16px}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vrow .vscore{grid-row:3}
+ .plist li{grid-template-columns:1fr}
+ .frow{grid-template-columns:minmax(0,1fr) 3em}
+ .frow .bar{grid-column:1/-1;grid-row:2}
+ .seg button{padding:0 13px;font-size:14px}
+ .tline{padding:14px 12px 12px}
+}
+@media (prefers-reduced-motion:reduce){button.tile,.stack i{transition:none}}
+</style>
+</head>
+<body><main>
+<div class="head">
+<h1>Tax Change Watcher</h1>
+<p class="lead">__LEAD__</p>
+</div>
+
+<section class="board" aria-labelledby="board-h">
+  <div class="bar-top">
+    <div class="seg" role="radiogroup" aria-label="Which knowledge to show">
+      <button type="button" role="radio" aria-checked="false" data-mode="before">Knowledge on __START__</button>
+      <button type="button" role="radio" aria-checked="true" data-mode="after">After the watcher, __END__</button>
+    </div>
+    <p class="cap" id="board-cap"></p>
+  </div>
+  <div class="vline"><h2 id="board-h"></h2><p id="board-p"></p></div>
+  <div class="tally"><div class="stack" id="stack" aria-hidden="true"></div><div class="counts" id="counts"></div></div>
+  <div class="tiles" id="tiles" role="group" aria-label="Workflows"></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+</section>
+
+<div class="layout">
+<div class="content">
+
+<h2 id="timeline">Thirteen weeks of guidance</h2>
+<p class="point">Every document the IRS and Treasury put out from __START__ to __END__, one square each, by the day it came out. Most of it touches none of these workflows. The weeks that matter are easy to miss in the stream: the inflation adjustments on November 5, the plan limits a week later, and the full revenue procedure on November 23.</p>
+<div class="tline">
+  <svg id="tl" viewBox="0 0 880 210" role="img" aria-label="Documents by day and what the watcher did with each"></svg>
+  <div class="tlegend">
+    <span><i class="o-auto"></i>entered a figure on its own</span>
+    <span><i class="o-review"></i>sent a change to a person</span>
+    <span><i class="o-current"></i>repeated a figure already on file</span>
+    <span><i class="o-relevant"></i>touches a workflow, nothing to change</span>
+    <span><i class="o-none"></i>touches none</span>
+    <span><i class="o-screened"></i>screened out by code first</span>
+  </div>
+  <div class="tpick" id="tpick"><span class="m">Select a square to see the document and what was done with it.</span></div>
+</div>
+
+<h2 id="gate">The gate, three times over</h2>
+<p class="point">Each figure the window should add was labeled by hand from the documents. A figure counts when it went in on its own with the right value. The worst outcome is a wrong figure entered with no person looking, so one of those fails the run.</p>
+<div class="verdict">
+  <div class="vhead">Gate: no wrong figure entered on its own, no missed document that changes the knowledge, at least 90% of new figures entered on their own, in every run.</div>
+  <div id="vrows"></div>
+  <div class="legend"><span><i class="pass"></i>entered on its own</span><span><i class="fail"></i>not entered on its own (waiting or missed)</span><span><i class="crit"></i>wrong figure entered</span></div>
+</div>
+
+<h2 id="queue">What waits for a person</h2>
+<p class="point">Rule changes and brand new facts always wait. A new year's figure waits when any check fails: the quote has to appear in the document word for word, the figure and the year have to be in it, and the figure cannot jump more than 25% from the year before.</p>
+<ul class="plist" id="plist"></ul>
+<details class="more" id="plist-more"></details>
+
+<h2 id="how">How a document gets there</h2>
+<p class="point">Code screens out the paperwork first (comment requests on forms, meeting notices, staffing notices). Claude reads the rest against the knowledge files and returns each proposed change with its quote. Code then checks the quote and the figure and replays the documents in date order, so the second release with the same figure finds it already on file.</p>
+<div class="funnel" id="funnel"></div>
+<p class="note">Every change that goes in gets an ID in a ledger with its quote and link. Undoing one restores the file exactly as it was and marks the ledger entry as rolled back:</p>
+<pre class="cmd">python scripts/rollback.py CHG-0004 --reason "client asked to hold the 2027 figure"</pre>
+
+</div>
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#timeline">Thirteen weeks</a><a href="#gate">The gate</a><a href="#queue">What waits</a><a href="#how">How it works</a></nav>
+  <div><h3>Data</h3><p>The documents are real: __NFETCH__ in total, every Internal Revenue Bulletin item (__NIRB__), every IRS document in the Federal Register (__NFR__) and every IRS news release (__NNEWS__) from __START__ to __END__. The New York tax bulletin pages are watched too and had no new memos in the window. The six workflow knowledge files were written for this demo from the IRS's own 2026 figures; they stand in for a firm's files. The labels were written by hand from the documents.</p></div>
+  <div><h3>Model and cost</h3><p>__MODEL__ through the Message Batches API, with the knowledge files cached. __NRUNS__ over __NMODEL__ documents cost __COST__ in total.</p></div>
+  <div><h3>Run it yourself</h3><pre>pip install -r requirements.txt
+python scripts/fetch.py
+python scripts/screen.py
+python scripts/map.py --runs 3
+python scripts/decide.py
+python scripts/score.py
+python scripts/build_demo.py</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/__REPO__">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const D=__DATA__;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=(v,u)=>u==='USD'?'$'+Number(v).toLocaleString('en-US',{maximumFractionDigits:2}):Number(v).toLocaleString('en-US');
+let mode='after',cur=D.wf[0].id;
+const nfacts=D.wf.reduce((a,w)=>a+w.facts.length,0);
+const nadded=D.wf.reduce((a,w)=>a+w.facts.reduce((b,f)=>b+Object.keys(f.added).length,0),0);
+const npend=D.wf.reduce((a,w)=>a+w.pending.length,0);
+function board(){
+  if(mode==='before'){
+    $('#board-cap').textContent='Six workflow knowledge files, figures stored by tax year';
+    $('#board-h').textContent=`${nfacts} figures on file, none yet for 2027`;
+    $('#board-p').textContent='Each workflow keeps the dollar figures its preparers rely on, by year, with the source. A firm still prepares 2026 returns during 2027, so a new year is added next to the old one and never replaces it.';
+    $('#stack').innerHTML=`<i class="k-old" style="flex-grow:${nfacts}"></i>`;
+    $('#counts').innerHTML=`<div><b>${nfacts}</b><span class="lab"><i class="k-old"></i>ON FILE</span><span>figures for 2026 (penalties for returns due in 2027)</span></div><div><b>0</b><span class="lab"><i class="k-auto"></i>ENTERED</span><span>nothing has run yet</span></div><div><b>0</b><span class="lab"><i class="k-review"></i>WAITING</span><span>no queue yet</span></div>`;
+  }else{
+    $('#board-cap').textContent=`Shown: run ${D.headline.replace('run','')}, the weakest of ${D.gate.length}`;
+    $('#board-h').textContent=`${nadded} new figures entered on their own, ${npend} changes waiting for a person`;
+    $('#board-p').textContent=`Every entered figure carries its quote, its link and a change ID that undoes it. The waiting list holds new rules, new facts the files have no place for, and figures whose checks failed.`;
+    $('#stack').innerHTML=`<i class="k-auto" style="flex-grow:${nadded}"></i><i class="k-review" style="flex-grow:${npend}"></i>`;
+    $('#counts').innerHTML=`<div><b>${nadded}</b><span class="lab"><i class="k-auto"></i>ENTERED</span><span>new year figures, every check passed</span></div><div><b>${npend}</b><span class="lab"><i class="k-review"></i>WAITING</span><span>rules, new facts, failed checks</span></div><div><b>${D.nd.current}</b><span class="lab"><i class="k-old"></i>ALREADY ON FILE</span><span>later copies of a figure, skipped</span></div>`;
+  }
+  tiles();detail();
+}
+function tiles(){
+  $('#tiles').innerHTML=D.wf.map(w=>{
+    const add=w.facts.reduce((b,f)=>b+Object.keys(f.added).length,0);
+    const mini=mode==='after'?`<i class="k-auto" style="flex-grow:${add||0.001}"></i><i class="k-review" style="flex-grow:${w.pending.length||0.001}"></i><i class="k-old" style="flex-grow:${Math.max(w.facts.length-add,0)||0.001}"></i>`:`<i class="k-old"></i>`;
+    const nums=mode==='after'?`<span><b>${add}</b> entered</span><span><b>${w.pending.length}</b> waiting</span>`:`<span><b>${w.facts.length}</b> figures</span><span><b>${w.rules}</b> rules</span>`;
+    return `<button type="button" class="tile" aria-pressed="${w.id===cur}" data-w="${w.id}"><span class="name">${esc(w.title.replace(/ \(.*\)$/,''))}</span><span class="mini">${mini}</span><span class="nums">${nums}</span></button>`;
+  }).join('');
+  document.querySelectorAll('#tiles .tile').forEach(b=>b.onclick=()=>{cur=b.dataset.w;tiles();detail();});
+}
+function detail(){
+  const w=D.wf.find(x=>x.id===cur);
+  const yrs=[...new Set(w.facts.flatMap(f=>Object.keys(f.before)))].sort();
+  const ny=String(Math.max(...yrs.map(Number))+1);
+  let h=`<h3>${esc(w.title)}</h3><p class="hint">${mode==='after'?'Each new figure shows the change ID that undoes it and the sentence it came from.':'What the file held before the window opened.'}</p>`;
+  h+=`<div class="scroll"><table class="t"><thead><tr><th>Figure</th><th>On file</th><th>Next year</th>${mode==='after'?'<th>Source</th>':''}</tr></thead><tbody>`;
+  for(const f of w.facts){
+    const y0=Object.keys(f.before)[0], v0=f.before[y0];
+    const ay=Object.keys(f.added)[0], a=ay?f.added[ay]:null;
+    let nxt, src='';
+    if(mode==='before'){nxt='<span class="nyet">not published yet</span>';}
+    else if(a){nxt=`${money(a.value,f.unit)} <span class="nyet">(${ay})</span><br><span class="chg">${esc(a.id)}</span>`;src=`<a href="${esc(a.url)}">${esc(a.cite)}</a>, ${esc(a.date)}<br>&ldquo;${esc(a.quote)}&rdquo;`;}
+    else{const p=w.pending.find(x=>x.key===f.key);nxt=p?`${money(p.value,f.unit)} <span class="nyet">(${p.year})</span><br><span class="wait">WAITING</span>`:'<span class="nyet">none yet</span>';src=p?`${esc(p.doc)}: ${esc(p.reasons.join('; '))}`:'';}
+    h+=`<tr><td>${esc(f.label)}</td><td class="n">${money(v0,f.unit)} <span class="nyet">(${y0})</span></td><td class="n">${nxt}</td>${mode==='after'?`<td class="q">${src}</td>`:''}</tr>`;
+  }
+  h+='</tbody></table></div>';
+  if(mode==='after'){
+    const others=w.pending.filter(p=>!w.facts.some(f=>f.key===p.key));
+    if(others.length)h+=`<p class="hint" style="margin-top:16px">Also waiting here: ${others.map(p=>esc(p.key.replace(/_/g,' '))).join(', ')}. See the list below.</p>`;
+  }
+  $('#detail').innerHTML=h;
+}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x===b));board();});
+
+// timeline
+(function(){
+  const s=new Date(D.start+'T00:00:00Z'), e=new Date(D.end+'T00:00:00Z');
+  const days=Math.round((e-s)/864e5)+1, W=880, L=6, R=6, top=26;
+  const cw=(W-L-R)/days, sz=Math.min(cw-1.6,9), step=sz+2;
+  const cnt={};D.tl.forEach(d=>cnt[d.d]=(cnt[d.d]||0)+1);
+  const base=top+12+Math.max(...Object.values(cnt))*step;
+  document.getElementById('tl').setAttribute('viewBox',`0 0 ${W} ${base+24}`);
+  const order={auto:0,review:1,current:2,relevant:3,none:4,screened:5};
+  const byDay={};
+  D.tl.forEach((d,i)=>{(byDay[d.d]=byDay[d.d]||[]).push(i);});
+  let svg='';
+  for(let k=0;k<days;k+=7){const x=L+k*cw;const dd=new Date(s.getTime()+k*864e5);
+    svg+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${top-6}" y2="${base}" stroke="var(--rule-soft)"/><text class="ax" x="${(x+1).toFixed(1)}" y="${base+16}">${dd.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})}</text>`;}
+  svg+=`<line x1="${L}" x2="${W-R}" y1="${base+.5}" y2="${base+.5}" stroke="var(--rule)"/>`;
+  let peak={},colTop={};
+  for(const [d,ids] of Object.entries(byDay)){
+    const k=Math.round((new Date(d+'T00:00:00Z')-s)/864e5); const x=L+k*cw+(cw-sz)/2;
+    ids.sort((a,b)=>order[D.tl[a].o]-order[D.tl[b].o]);
+    ids.forEach((i,j)=>{const o=D.tl[i].o; const y=base-2-(j+1)*step;
+      const fill={auto:'var(--green)',review:'var(--paper)',current:'var(--green-wash)',relevant:'var(--rule)',none:'var(--rule-soft)',screened:'var(--paper)'}[o];
+      const st={current:'var(--green)',review:'var(--ink)',screened:'var(--rule)'}[o]||'none';
+      svg+=`<rect class="doc" data-i="${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${sz.toFixed(1)}" height="${sz.toFixed(1)}" rx="1.5" fill="${fill}" stroke="${st}" stroke-width="1.2"><title>${esc(D.tl[i].n)}</title></rect>`;
+      if(o==='auto')peak[d]=1;colTop[d]=Math.min(colTop[d]??1e9,y);});
+  }
+  const ann=Object.entries(peak).sort();
+  ann.forEach(([d],j)=>{const y=colTop[d];const k=Math.round((new Date(d+'T00:00:00Z')-s)/864e5);const x=L+k*cw+cw/2;
+    const lbl=new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+    const anchor=x>W-80?'end':'middle';
+    svg+=`<text class="ann" x="${x.toFixed(1)}" y="${Math.max(y-6,12).toFixed(1)}" text-anchor="${anchor}">${lbl}</text>`;});
+  const el=$('#tl'); el.innerHTML=svg;
+  const OL={auto:'Entered a figure on its own',review:'Sent a change to a person',current:'Repeated a figure already on file',relevant:'Touches a workflow, nothing to change',none:'Touches none of the six workflows',screened:'Screened out by code before the model'};
+  const SRC={irb:'Internal Revenue Bulletin',fr:'Federal Register',news:'IRS news release',ny:'New York DTF'};
+  el.querySelectorAll('rect.doc').forEach(r=>r.onclick=()=>{
+    el.querySelectorAll('rect.lit').forEach(x=>x.classList.remove('lit'));r.classList.add('lit');
+    const d=D.tl[+r.dataset.i];
+    $('#tpick').innerHTML=`<div class="m">${esc(SRC[d.s]||d.s)}, ${esc(new Date(d.d+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}))} &middot; ${OL[d.o]}</div><div><a href="${esc(d.u)}">${esc(d.n)}</a>${d.n!==d.t?': '+esc(d.t):''}</div>${d.sum?`<div class="m" style="margin-top:4px">${esc(d.sum)}</div>`:''}`;
+  });
+})();
+
+// gate
+$('#vrows').innerHTML=D.gate.map(g=>{
+  const cells=D.fig_order.map(k=>{const v=g.figs[k];const c=v==='entered'?'pass':'fail';return `<i class="cell ${c}" title="${esc(k.replace(/\//g,' '))}: ${v.replace('_',' ')}"></i>`;}).join('');
+  return `<div class="vrow"><b class="lbl">Run ${g.run.replace('run','')}</b><div class="strip">${cells}</div><div class="vscore"><b>${g.entered}/${D.fig_order.length}</b>entered, ${g.critical} wrong, ${g.missed_docs} missed docs</div><span class="badge ${g.pass?'go':'nogo'}">${g.pass?'GO':'NO-GO'}</span></div>`;
+}).join('');
+
+// queue
+const PL=[];D.wf.forEach(w=>w.pending.forEach(p=>PL.push({...p,wt:w.title.replace(/ \(.*\)$/,'')})));
+const what=p=>p.op==='rule_change'?'Rule change':p.op==='add_fact'?'New fact':'New figure';
+const li=p=>`<li><div><div class="w">${what(p)}</div><div class="r">${esc(p.wt)}</div></div><div><div><a href="${esc(p.url)}">${esc(p.doc)}</a>, ${esc(p.date)}: ${esc(p.key.replace(/_/g,' '))}${p.op!=='rule_change'&&p.value?` = ${Number(p.value).toLocaleString('en-US')} (${p.year})`:''}</div>${p.change?`<div class="q">${esc(p.change)}</div>`:''}<div class="q">&ldquo;${esc(p.quote)}&rdquo;</div><div class="r">Why it waits: ${esc(p.reasons.join('; '))}</div></div></li>`;
+PL.sort((a,b)=>(a.op==='add_year_value'?0:a.op==='add_fact'?1:2)-(b.op==='add_year_value'?0:b.op==='add_fact'?1:2));
+$('#plist').innerHTML=PL.slice(0,8).map(li).join('');
+if(PL.length>8){$('#plist-more').innerHTML=`<summary>Show the other ${PL.length-8}</summary><ul class="plist">${PL.slice(8).map(li).join('')}</ul>`;}else{$('#plist-more').remove();}
+
+// funnel
+const n=D.nd, mx=n.fetched;
+const fr=[['Documents fetched',n.fetched,''],['Screened out by code',n.screened,'l'],['Read by Claude',n.model,''],['Touch one of the six workflows',n.touched,''],['Changes entered on their own',n.auto,'g'],['Changes sent to a person',n.review+n.rejected,'o'],['Figures already on file, skipped',n.current,'l']];
+$('#funnel').innerHTML=fr.map(([l,v,c])=>`<div class="frow"><span>${l}</span><span class="bar ${c}" style="width:${Math.max(v/mx*100,0.6).toFixed(1)}%"></span><b>${v}</b></div>`).join('');
+board();
+</script>
+</body>
+</html>
