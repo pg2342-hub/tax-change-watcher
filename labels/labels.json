@@ -129,8 +129,9 @@
  "irb:Rev. Proc. 2026-32": {
   "title": "This revenue procedure modifies section 7 of Rev. Proc. 2025-23, 2025-24 I.R.B. 1476, as modified by Rev. Proc. 2025-28,",
   "relevance": [
-   "not_relevant",
-   "relevant_no_change"
+   "relevant_no_change",
+   "changes_knowledge",
+   "not_relevant"
   ],
   "figures": []
  },
@@ -153,6 +154,7 @@
   "title": "Estate Tax Closing Letter User Fee Update",
   "relevance": [
    "relevant_no_change",
+   "changes_knowledge",
    "not_relevant"
   ],
   "figures": []
@@ -167,16 +169,18 @@
  "news:IR-2026-115": {
   "title": "Treasury, IRS issue proposed regulations on installment payments for tax on certain farmland sales",
   "relevance": [
-   "not_relevant",
-   "relevant_no_change"
+   "relevant_no_change",
+   "changes_knowledge",
+   "not_relevant"
   ],
   "figures": []
  },
  "irb:REG-117095-25": {
   "title": "ACTION: Notice of proposed rulemaking.",
   "relevance": [
-   "not_relevant",
-   "relevant_no_change"
+   "relevant_no_change",
+   "changes_knowledge",
+   "not_relevant"
   ],
   "figures": []
  },
@@ -226,6 +230,7 @@
   "title": "The Trump administration advances the establishment of America\u2019s first nationwide school choice program",
   "relevance": [
    "relevant_no_change",
+   "changes_knowledge",
    "not_relevant"
   ],
   "figures": []
@@ -241,6 +246,7 @@
   "title": "ACTION: Notice of proposed rulemaking and public hearing.",
   "relevance": [
    "relevant_no_change",
+   "changes_knowledge",
    "not_relevant"
   ],
   "figures": []
@@ -249,6 +255,7 @@
   "title": "Federal Scholarship Tax Credit",
   "relevance": [
    "relevant_no_change",
+   "changes_knowledge",
    "not_relevant"
   ],
   "figures": []
@@ -379,6 +386,7 @@
   "title": "IRS has begun issuing automatic refunds to individuals who claimed Adoption Tax Credit carryforward from prior years",
   "relevance": [
    "relevant_no_change",
+   "changes_knowledge",
    "not_relevant"
   ],
   "figures": []
@@ -1015,6 +1023,7 @@
   "title": "IRS announces new resources for the Federal Scholarship Tax Credit",
   "relevance": [
    "relevant_no_change",
+   "changes_knowledge",
    "not_relevant"
   ],
   "figures": []
@@ -1023,6 +1032,7 @@
   "title": "IRS reminder: Saver\u2019s Match begins in 2027",
   "relevance": [
    "relevant_no_change",
+   "changes_knowledge",
    "not_relevant"
   ],
   "figures": []

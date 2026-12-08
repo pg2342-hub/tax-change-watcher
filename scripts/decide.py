@@ -53,7 +53,7 @@ def checks(op, doc, kb):
     c = {"quote_found": len(q) >= 12 and q in text}
     if op["op"] in ("add_year_value", "change_existing_value", "add_fact"):
         qq = op["source_quote"].replace(" ", " ")
-        c["value_in_quote"] = any(re.search(r"(?<![\d.,])" + re.escape(f) + r"(?![\d,]|\.\d)", qq) for f in num_forms(op["value"]))
+        c["value_in_quote"] = any(re.search(r"(?<![\d.,])" + re.escape(f) + r"(?!\d|,\d|\.\d)", qq) for f in num_forms(op["value"]))
         y = str(op["tax_year"])
         c["year_in_quote"] = y in op["source_quote"] or y in doc["text"]
     if op["op"] == "add_year_value":

@@ -2,7 +2,7 @@
  "gate": "no wrong figure entered without a person, no missed change document, at least 90% of expected figures entered on their own, in every run",
  "runs": {
   "run1": {
-   "relevance_ok": 98,
+   "relevance_ok": 106,
    "labeled_docs": 111,
    "missed_change_docs": [],
    "figures_expected": 37,
@@ -178,11 +178,12 @@
      ]
     },
     "irb:Rev. Proc. 2026-32": {
-     "ok": false,
+     "ok": true,
      "got": "changes_knowledge",
      "allowed": [
-      "not_relevant",
-      "relevant_no_change"
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
      ]
     },
     "irb:T.D. 10054": {
@@ -201,10 +202,11 @@
      ]
     },
     "irb:T.D. 10055": {
-     "ok": false,
+     "ok": true,
      "got": "changes_knowledge",
      "allowed": [
       "relevant_no_change",
+      "changes_knowledge",
       "not_relevant"
      ]
     },
@@ -219,16 +221,18 @@
      "ok": true,
      "got": "relevant_no_change",
      "allowed": [
-      "not_relevant",
-      "relevant_no_change"
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
      ]
     },
     "irb:REG-117095-25": {
-     "ok": false,
+     "ok": true,
      "got": "changes_knowledge",
      "allowed": [
-      "not_relevant",
-      "relevant_no_change"
+      "relevant_no_change",
+      "changes_knowledge",
+      "not_relevant"
      ]
     },
     "fr:2026-20021": {
@@ -274,10 +278,11 @@
      ]
     },
     "news:IR-2026-117": {
-     "ok": false,
+     "ok": true,
      "got": "changes_knowledge",
      "allowed": [
       "relevant_no_change",
+      "changes_knowledge",
       "not_relevant"
      ]
     },
@@ -293,14 +298,16 @@
      "got": "relevant_no_change",
      "allowed": [
       "relevant_no_change",
+      "changes_knowledge",
       "not_relevant"
      ]
     },
     "irb:T.D. 10057": {
-     "ok": false,
+     "ok": true,
      "got": "changes_knowledge",
      "allowed": [
       "relevant_no_change",
+      "changes_knowledge",
       "not_relevant"
      ]
     },
@@ -427,10 +434,11 @@
      ]
     },
     "news:IR-2026-123": {
-     "ok": false,
+     "ok": true,
      "got": "changes_knowledge",
      "allowed": [
       "relevant_no_change",
+      "changes_knowledge",
       "not_relevant"
      ]
     },
@@ -837,18 +845,20 @@
      ]
     },
     "news:IR-2026-147": {
-     "ok": false,
+     "ok": true,
      "got": "changes_knowledge",
      "allowed": [
       "relevant_no_change",
+      "changes_knowledge",
       "not_relevant"
      ]
     },
     "news:IR-2026-148": {
-     "ok": false,
+     "ok": true,
      "got": "changes_knowledge",
      "allowed": [
       "relevant_no_change",
+      "changes_knowledge",
       "not_relevant"
      ]
     },

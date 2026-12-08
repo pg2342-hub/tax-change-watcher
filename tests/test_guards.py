@@ -79,3 +79,20 @@ def test_replay_applies_once_then_rollback(tmp_path):
     rollback.rollback("CHG-0001", "test", folder=tmp_path, ledger_path=lp)
     assert 2027 not in K.fact(K.load(tmp_path), "individual-1040", "std_deduction_single")["values"]
     assert json.loads(lp.read_text())["status"] == "rolled_back"
+
+
+def test_value_followed_by_comma_in_sentence():
+    import scripts.decide as D
+    op = {"op": "change_existing_value", "source_quote": "the limit is $18,250, up from $17,670 for 2026.",
+          "value": 18250, "tax_year": 2027, "workflow": "individual-1040", "key": "adoption_credit_max"}
+    doc = {"text": "In 2027 the limit is $18,250, up from $17,670 for 2026."}
+    c = D.checks(op, doc, {})
+    assert c["value_in_quote"] and c["quote_found"]
+
+
+def test_bare_table_cell_is_not_a_quote():
+    import scripts.decide as D
+    op = {"op": "change_existing_value", "source_quote": "$360", "value": 360, "tax_year": 2028,
+          "workflow": "information-returns", "key": "penalty_6721_per_return"}
+    c = D.checks(op, {"text": "General Rule $360 $4,327,500 filed in 2028"}, {})
+    assert not c["quote_found"]
