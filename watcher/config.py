@@ -10,7 +10,8 @@ UA = "tax-change-watcher/0.1 (+https://github.com/pg2342-hub/tax-change-watcher)
 FR_API = "https://www.federalregister.gov/api/v1/documents.json"
 FR_AGENCY = "internal-revenue-service"
 IRB_INDEX = "https://www.irs.gov/irb"
-IRS_NEWS_MONTHS = ["september-2026", "october-2026", "november-2026", "december-2026"]
+IRS_NEWS_MONTHS = ["september-2026", "october-2026", "november-2026"]
+IRS_NEWS_CURRENT = "https://www.irs.gov/newsroom/news-releases-for-current-month"
 IRS_NEWS_MONTH_URL = "https://www.irs.gov/newsroom/news-releases-for-{month}"
 NY_MEMO_PAGES = [
     "https://www.tax.ny.gov/pubs_and_bulls/memos/income_memos.htm",

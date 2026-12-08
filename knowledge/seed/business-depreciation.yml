@@ -1,0 +1,10 @@
+workflow: business-depreciation
+title: Business returns, fixed assets and depreciation (Forms 4562, 1065, 1120-S, 1120)
+facts:
+  - {key: sec179_limit, label: "Section 179 expensing limit", unit: USD, auto: true, values: {2026: {value: 2560000, source: "Rev. Proc. 2025-32 sec. 4.24"}}}
+  - {key: sec179_phaseout, label: "Section 179 phase-out threshold (property placed in service)", unit: USD, auto: true, values: {2026: {value: 4090000, source: "Rev. Proc. 2025-32 sec. 4.24"}}}
+  - {key: sec179_suv_cap, label: "Section 179 cap for certain SUVs", unit: USD, auto: true, values: {2026: {value: 32000, source: "Rev. Proc. 2025-32 sec. 4.24"}}}
+rules:
+  - key: bonus_depreciation
+    text: "100% bonus depreciation is permanent for qualified property acquired after January 19, 2025 (P.L. 119-21). Follow current IRS guidance on elections and transition rules."
+    source: "IRC 168(k); P.L. 119-21"

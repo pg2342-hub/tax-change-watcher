@@ -36,6 +36,9 @@ def get(url, **kw):
             LOG.append(f"{r.status_code} {url}")
             if r.status_code in (403, 404):
                 return None
+            if r.status_code == 429:
+                time.sleep(int(r.headers.get("Retry-After", "0") or 0) or 20 * (attempt + 1))
+                continue
         except requests.RequestException as e:
             LOG.append(f"error {url}: {e}")
         time.sleep(2 + 3 * attempt)
@@ -116,6 +119,7 @@ def federal_register():
             break
         js = r.json()
         for d in js.get("results", []):
+            time.sleep(1.5)
             t = get(d["raw_text_url"]) if d.get("raw_text_url") else None
             text = t.text if t else (d.get("abstract") or "")
             text = re.sub(r"\n{3,}", "\n\n", text)
@@ -133,8 +137,9 @@ def federal_register():
 # ---------- IRS news releases ----------
 def irs_news():
     seen, out = set(), []
-    for month in C.IRS_NEWS_MONTHS:
-        r = get(C.IRS_NEWS_MONTH_URL.format(month=month))
+    pages = [C.IRS_NEWS_MONTH_URL.format(month=m) for m in C.IRS_NEWS_MONTHS] + [C.IRS_NEWS_CURRENT]
+    for page in pages:
+        r = get(page)
         if not r:
             continue
         soup = BeautifulSoup(r.text, "html.parser")

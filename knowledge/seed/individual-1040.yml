@@ -1,0 +1,79 @@
+workflow: individual-1040
+title: Individual returns (Form 1040)
+facts:
+  - key: std_deduction_single
+    label: Standard deduction, single or married filing separately
+    unit: USD
+    auto: true
+    values:
+      2026: {value: 16100, source: "Rev. Proc. 2025-32; IR-2025-103"}
+  - key: std_deduction_mfj
+    label: Standard deduction, married filing jointly
+    unit: USD
+    auto: true
+    values:
+      2026: {value: 32200, source: "Rev. Proc. 2025-32; IR-2025-103"}
+  - key: std_deduction_hoh
+    label: Standard deduction, head of household
+    unit: USD
+    auto: true
+    values:
+      2026: {value: 24150, source: "Rev. Proc. 2025-32; IR-2025-103"}
+  - key: bracket_37_single
+    label: Taxable income where the 37% rate starts, single
+    unit: USD
+    auto: true
+    values:
+      2026: {value: 640600, source: "Rev. Proc. 2025-32; IR-2025-103"}
+  - key: bracket_37_mfj
+    label: Taxable income where the 37% rate starts, married filing jointly
+    unit: USD
+    auto: true
+    values:
+      2026: {value: 768700, source: "Rev. Proc. 2025-32; IR-2025-103"}
+  - key: amt_exemption_single
+    label: AMT exemption, unmarried individuals
+    unit: USD
+    auto: true
+    values:
+      2026: {value: 90100, source: "Rev. Proc. 2025-32; IR-2025-103"}
+  - key: amt_exemption_mfj
+    label: AMT exemption, married filing jointly
+    unit: USD
+    auto: true
+    values:
+      2026: {value: 140200, source: "Rev. Proc. 2025-32; IR-2025-103"}
+  - key: eitc_max_3plus
+    label: Maximum earned income credit, three or more qualifying children
+    unit: USD
+    auto: true
+    values:
+      2026: {value: 8231, source: "Rev. Proc. 2025-32; IR-2025-103"}
+  - key: foreign_earned_income_exclusion
+    label: Foreign earned income exclusion
+    unit: USD
+    auto: true
+    values:
+      2026: {value: 132900, source: "Rev. Proc. 2025-32; IR-2025-103"}
+  - key: adoption_credit_max
+    label: Adoption credit, maximum
+    unit: USD
+    auto: true
+    values:
+      2026: {value: 17670, source: "Rev. Proc. 2025-32; IR-2025-103"}
+  - key: kiddie_tax_unearned_threshold
+    label: Child's unearned income threshold for the kiddie tax (section 1(g))
+    unit: USD
+    auto: true
+    values:
+      2026: {value: 1350, source: "Rev. Proc. 2025-32 sec. 4.02"}
+rules:
+  - key: obbba_new_deductions
+    text: "Tax years 2025 to 2028 add deductions for qualified tips (up to $25,000), qualified overtime pay (up to $12,500, or $25,000 joint), qualified car loan interest (up to $10,000) and a $6,000 deduction for taxpayers 65 and older, each with income phase-outs (P.L. 119-21). Apply the current IRS instructions and any final regulations for what counts."
+    source: "P.L. 119-21"
+  - key: salt_cap
+    text: "State and local tax deduction cap of $40,000 for 2025 ($20,000 married filing separately), rising 1% a year through 2029 and reduced for modified AGI over $500,000, then back to $10,000 in 2030 (P.L. 119-21)."
+    source: "P.L. 119-21"
+  - key: charitable_revocations
+    text: "Before deducting a gift, confirm the recipient was not on an IRS revocation list for the gift's date (Internal Revenue Bulletin announcements, Tax Exempt Organization Search)."
+    source: "IRC 170(c); IRS revocation announcements"

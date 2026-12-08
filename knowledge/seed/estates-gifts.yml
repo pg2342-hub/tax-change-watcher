@@ -1,0 +1,7 @@
+workflow: estates-gifts
+title: Estate and gift returns (Forms 706, 709)
+facts:
+  - {key: annual_gift_exclusion, label: "Annual gift tax exclusion per donee", unit: USD, auto: true, values: {2026: {value: 19000, source: "Rev. Proc. 2025-32; IR-2025-103"}}}
+  - {key: noncitizen_spouse_gift_exclusion, label: "Annual exclusion for gifts to a spouse who is not a U.S. citizen", unit: USD, auto: true, values: {2026: {value: 194000, source: "Rev. Proc. 2025-32; IR-2025-103"}}}
+  - {key: basic_exclusion_amount, label: "Estate and gift basic exclusion amount", unit: USD, auto: true, values: {2026: {value: 15000000, source: "Rev. Proc. 2025-32; IR-2025-103"}}}
+rules: []
