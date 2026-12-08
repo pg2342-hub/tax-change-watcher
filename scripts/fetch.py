@@ -174,7 +174,9 @@ def federal_register():
             time.sleep(1.5)
             t = get(d["raw_text_url"]) if d.get("raw_text_url") else None
             text = t.text if t else (d.get("abstract") or "")
-            text = re.sub(r"\n{3,}", "\n\n", text)
+            if "<pre" in text[:2000] or "<html" in text[:200]:
+                text = BeautifulSoup(text, "html.parser").get_text()
+            text = re.sub(r"\n{3,}", "\n\n", text).strip()
             out.append({"id": f"fr:{d['document_number']}", "source": "federal_register",
                         "number": d["document_number"], "title": d["title"], "type": d.get("type"),
                         "action": d.get("action"), "date": d["publication_date"], "url": d["html_url"],
@@ -266,9 +268,11 @@ def main():
     fr = federal_register()
     have = {d["number"] for d in docs}
     for d in fr:
-        m = re.search(r"\b(T\.D\. \d{5}|REG-\d+-\d+)\b", d["text"][:4000] + " " + d["title"])
-        if m and m.group(1) in have:
-            twin = next(x for x in docs if x["number"] == m.group(1))
+        head = d["text"][:6000] + " " + d["title"]
+        ids = ["T.D. " + x for x in re.findall(r"\bT\.? ?D\.? (\d{5})\b", head)] + re.findall(r"\bREG-\d+-\d+\b", head)
+        twin_id = next((x for x in ids if x in have), None)
+        if twin_id:
+            twin = next(x for x in docs if x["number"] == twin_id)
             twin["fr_url"], twin["date"] = d["url"], min(twin["date"], d["date"])
             continue
         docs.append(d)

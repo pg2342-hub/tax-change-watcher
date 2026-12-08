@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RULES = [
     ("paperwork comment request", re.compile(r"proposed collection|comment request|information collection|paperwork reduction act", re.I), ("title", "action")),
     ("meeting notice", re.compile(r"\bmeeting\b|advisory (committee|council)|taxpayer advocacy panel", re.I), ("title",)),
+    ("staffing notice", re.compile(r"performance review board", re.I), ("title",)),
 ]
 
 
