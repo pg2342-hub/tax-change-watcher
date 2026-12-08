@@ -7,6 +7,7 @@ Announcement, full text), the Federal Register's IRS documents, IRS news release
 State's technical memoranda (TSB-M). A Federal Register rule that also appears in the bulletin is
 kept once, under the bulletin, with the earlier of the two dates.
 """
+import gzip
 import json
 import re
 import sys
@@ -65,9 +66,16 @@ def in_window(d):
     return C.START <= d <= C.END
 
 
+INLINE = ["a", "span", "em", "strong", "b", "i", "u", "sup", "sub", "abbr", "cite", "small", "code"]
+
+
 def lines_of(soup):
+    """Page text, one line per block element; links and other inline tags stay inside their sentence."""
     for t in soup(["script", "style", "nav", "header", "footer", "noscript"]):
         t.decompose()
+    for t in soup.find_all(INLINE):
+        t.unwrap()
+    soup.smooth()
     text = soup.get_text("\n")
     return [ln.strip() for ln in text.splitlines() if ln.strip()]
 
@@ -90,20 +98,19 @@ def irb():
         p = get(url)
         if not p:
             continue
-        ls = lines_of(BeautifulSoup(p.text, "html.parser"))
         raw = ROOT / "data/raw/irb"
         raw.mkdir(parents=True, exist_ok=True)
-        (raw / f"{num}.txt").write_text(url + "\n" + "\n".join(ls))
+        (raw / f"{num}.html.gz").write_bytes(gzip.compress((url + "\n" + p.text).encode()))
     return parse_irb()
 
 
 def parse_irb():
     """Split each saved bulletin into its items (data/raw/irb/<number>.txt)."""
     out = []
-    for path in sorted((ROOT / "data/raw/irb").glob("*.txt")):
-        num = path.stem
-        url, *ls = path.read_text().splitlines()
-        out += irb_items(num, url, ls)
+    for path in sorted((ROOT / "data/raw/irb").glob("*.html.gz")):
+        num = path.name.split(".")[0]
+        url, html = gzip.decompress(path.read_bytes()).decode().split("\n", 1)
+        out += irb_items(num, url, lines_of(BeautifulSoup(html, "html.parser")))
     best = {}
     for d in out:
         if d["number"] not in best or d["chars"] > best[d["number"]]["chars"]:
@@ -248,6 +255,13 @@ def ny():
 
 
 def main():
+    if "--parse-irb" in sys.argv:          # re-split saved bulletins without fetching anything
+        docs = [d for d in json.loads((ROOT / "data/docs.json").read_text()) if d["source"] != "irb"]
+        docs += parse_irb()
+        docs.sort(key=lambda d: (d["date"], d["id"]))
+        (ROOT / "data/docs.json").write_text(json.dumps(docs, indent=1))
+        print(f"{len(docs)} documents; " + "; ".join(LOG))
+        return
     docs = irb()
     fr = federal_register()
     have = {d["number"] for d in docs}
